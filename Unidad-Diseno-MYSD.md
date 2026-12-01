@@ -15,6 +15,8 @@ permalink: /Unidad-Diseno-MYSD/
 
 > 🚀 **Diapositivas de la Unidad:** [Presentación Interactiva - Diseño con Astah MYSD](https://fis-eci.github.io/software-foundations-eci-slides/DisenoMYSD-presentation.html)
 
+> 📐 **Proyecto Astah de referencia:** [MYSD-Empresa-Comercializadora.asta]({{ '/assets/astah/MYSD-Empresa-Comercializadora.asta' | relative_url }}) — los 6 diagramas de esta página (conceptual general y extendido, bosquejo lógico, funciones, Modelo Mini y componentes/actores) listos para abrir en Astah y contrastar con tu diseño.
+
 ---
 
 ## 🏗️ Estructura de diseño

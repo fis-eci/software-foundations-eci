@@ -12,6 +12,10 @@ Todos los cambios notables en este repositorio de monitoría serán documentados
 
 ---
 
+## [2.2.0] - 2026-12-01
+### ✨ Añadido
+- **Unidad 5: proyectos Astah de referencia** (`assets/astah/`): `MYSD-Empresa-Comercializadora.asta` (6 diagramas) y `DOPO-Batalla-Naval.asta` (17 diagramas), enlazados desde la página de la unidad y desde cada sub-unidad.
+
 ## [2.1.0] - 2026-10-30
 ### ✨ Añadido
 - **Unidad 5: Diseño con Astah** con página principal y dos sub-unidades independientes con el mismo propósito:

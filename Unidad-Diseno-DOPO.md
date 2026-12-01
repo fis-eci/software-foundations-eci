@@ -15,6 +15,8 @@ permalink: /Unidad-Diseno-DOPO/
 
 > 🚀 **Diapositivas de la Unidad:** [Presentación Interactiva - Diseño con Astah DOPO](https://fis-eci.github.io/software-foundations-eci-slides/DisenoDOPO-presentation.html)
 
+> 📐 **Proyecto Astah de referencia:** [DOPO-Batalla-Naval.asta]({{ '/assets/astah/DOPO-Batalla-Naval.asta' | relative_url }}) — los 17 diagramas de esta página (paquetes, presentación, dominio en sus 4 versiones, 10 diagramas de secuencia y mapa de memoria) listos para abrir en Astah y contrastar con tu diseño.
+
 ---
 
 ## 🏗️ Estructura de diseño
