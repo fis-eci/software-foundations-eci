@@ -33,30 +33,32 @@ permalink: /Unidad-Diseno-MYSD/
 ```text
 EmpresaComercializadora.asta
 ├── ◈ 0. General                      (modelo)
-│   ├── Conceptos                     (diagrama de clases)
-│   └── ConsultasGerenciales          (historias de usuario)
+│   ├── Conceptos                     (solo los conceptos, color por gran concepto)
+│   └── ConsultasGerenciales          (casos de uso con su historia de usuario)
 ├── ◈ 1. Ciclo Ventas                 (modelo, uno por ciclo)
 │   ├── ◈ 1. Conceptual
-│   │   ├── Conceptos                 (diagrama de clases)
-│   │   ├── Funciones                 (casos de uso)
-│   │   └── ConsultasOperativas       (historias de usuario)
+│   │   ├── Conceptos                 (diagrama de clases extendido)
+│   │   ├── Funciones                 (casos de uso por actor y tabla)
+│   │   └── ConsultasOperativas       (casos de uso con su historia de usuario)
 │   ├── ◈ 2. Logico
-│   │   └── Modelo Mini               (diagrama de clases)
+│   │   ├── Bosquejo lógico           (tablas sobre el modelo conceptual)
+│   │   └── Modelo Mini               (Tabla (cols): PK rojo, UK azul punteado, FK verde, ! nulo)
 │   └── ◈ 3. Fisico
-│       ├── Datos                     (tablas y restricciones)
-│       └── Componentes               (paquetes PC_ y actores PA_)
+│       ├── Datos                     (TABLE, PK/FK/UNIQUE/NULLABLE/CHECK, TRIGGER, vistas, índices)
+│       ├── Componentes               (paquetes PC_ por gran concepto)
+│       └── Seguridad                 (paquetes PA_ por actor)
 ├── 📦 Actores                        (actores de las funciones)
-├── 📦 Casos de uso                   (funciones y consultas)
+├── 📦 Casos de uso                   (funciones)
 ├── 📦 Conceptos                      (clases del modelo conceptual)
 ├── 📦 Tipos                          (dominios: TipoId, Cadena(20), Moneda…)
 └── 📦 xSQL
     ├── 📦 Paquetes                   (PC_ y PA_ en PL/SQL)
-    ├── 📦 Tablas                     (tablas del Modelo Mini)
+    ├── 📦 Tablas                     (tablas, vistas e índices)
     └── 📦 Tipos                      (CHAR, NUMBER, VARCHAR…)
 ```
 
 {: .note }
-> Los **modelos** (◈) agrupan los diagramas por ciclo y nivel de diseño; los **paquetes** (📦) guardan los elementos, que los diagramas solo muestran. Así un mismo concepto aparece en varios diagramas sin duplicarse.
+> Los **modelos** (◈) agrupan los diagramas por ciclo y nivel de diseño; los **paquetes** (📦) guardan los elementos, que los diagramas solo muestran. Así un mismo concepto aparece en varios diagramas sin duplicarse. Cada consulta (caso de uso) lleva en su **definición** la historia de usuario: `COMO … QUIERO … PARA PODER …` y el `Detalle: [tabla.columna, …]` con los valores de la consulta SQL.
 
 ---
 

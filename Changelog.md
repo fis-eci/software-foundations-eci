@@ -12,6 +12,14 @@ Todos los cambios notables en este repositorio de monitoría serán documentados
 
 ---
 
+## [2.3.0] - 2026-12-05
+### ✨ Añadido
+- **Proyecto Astah MYSD completo** con la estructura y notación de los proyectos de referencia del curso:
+  - `0. General`: conceptos sin atributos (color por gran concepto) y **ConsultasGerenciales**, cada una con su historia de usuario (`COMO / QUIERO / PARA PODER / Detalle`).
+  - `1. Conceptual`: funciones para todas las tablas y **ConsultasOperativas** con su historia de usuario; estereotipos `«I»`/`«U»`, multiplicidades y atributos derivados en el modelo extendido.
+  - `2. Logico`: **Modelo Mini** con la notación `Tabla (columnas)`, PK subrayada en rojo, UK en azul punteado, FK en verde hacia la PK referenciada y `!` en las columnas nulas.
+  - `3. Fisico`: diagrama de **Datos** (`TABLE`, `PK`/`FK`/`UNIQUE`/`NULLABLE`/`CHECK`, triggers, vistas e índices), **Componentes** (PC_) y **Seguridad** (PA_ por actor).
+
 ## [2.2.1] - 2026-12-05
 ### 🔧 Modificado
 - **Proyectos Astah de la Unidad 5 reorganizados** sin cambiar ningún diagrama:
