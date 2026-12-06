@@ -51,14 +51,19 @@ Las presentaciones son **actividades estructuradas con pausas** para que tú eje
 | **Ciclos** | Áreas de negocio, por **grandes conceptos** | Versiones del sistema, por **comportamiento** |
 | **Página** | [Diseño con Astah · MYSD](../Unidad-Diseno-MYSD/) | [Diseño con Astah · DOPO](../Unidad-Diseno-DOPO/) |
 | **Presentación** | [17 diapositivas](https://fis-eci.github.io/software-foundations-eci-slides/DisenoMYSD-presentation.html) | [22 diapositivas](https://fis-eci.github.io/software-foundations-eci-slides/DisenoDOPO-presentation.html) |
-| **Proyecto Astah** | [MYSD-Empresa-Comercializadora.asta]({{ '/assets/astah/MYSD-Empresa-Comercializadora.asta' | relative_url }}) · 6 diagramas | [DOPO-Batalla-Naval.asta]({{ '/assets/astah/DOPO-Batalla-Naval.asta' | relative_url }}) · 17 diagramas |
+| **Proyecto Astah** | [MYSD-Empresa-Comercializadora.asta]({{ '/assets/astah/MYSD-Empresa-Comercializadora.asta' | relative_url }}) · 10 diagramas | [DOPO-Batalla-Naval.asta]({{ '/assets/astah/DOPO-Batalla-Naval.asta' | relative_url }}) · 18 diagramas |
 
 {: .highlight }
 > **Todos los diagramas están completos** en las páginas de cada curso: puedes abrirlos en tamaño real y reproducirlos en Astah con la misma distribución. Además, cada curso tiene su **proyecto `.asta` de referencia** con todos los diagramas ya modelados en Astah: úsalo para **contrastar** tu diseño después de hacerlo, no para reemplazarlo.
 
 ---
 
-## 📚 Referencias
+## 📚 Verificación y Recursos Adicionales
+
+{: .warning }
+> **Pregunta de Verificación:** MYSD divide sus ciclos por **áreas de negocio** y DOPO por **versiones del sistema**. ¿Qué artefacto de Astah se diseña primero en cada ciclo de cada curso, y por qué ese orden permite que el diseño crezca de forma incremental sin rehacer lo anterior?
+
+**Recursos de referencia:**
 * 🧰 [Astah — sitio oficial y descargas](https://astah.net/)
 * 📘 [Astah — guía de usuario](https://astah.net/support/astah-pro/user-guide/)
 * 📗 [UML — especificación oficial (OMG)](https://www.omg.org/spec/UML/)

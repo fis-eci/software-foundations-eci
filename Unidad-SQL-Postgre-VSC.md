@@ -11,7 +11,7 @@ permalink: /Unidad-SQL-Postgre-VSC/
 > Monitoría de **Modelos y Servicios de Datos (MYSD)** 🎓
 
 {: .note }
-> **Prerrequisitos:** (1) Tener VS Code instalado y configurado según la **[Guía VS Code Vainilla](../VSCode-Vanila/)** — ahí encontrarás la configuración Vainilla general y específica para MYSD. (2) Haber revisado la [Unidad 3 — Página Principal](../Unidad-SQL/) para los conceptos transversales de conexión.
+> **Resultados de Aprendizaje:** Al finalizar esta sub-unidad, estarás en capacidad de (1) instalar y configurar VS Code con la configuración Vainilla general y específica para MYSD de la **[Guía VS Code Vainilla](../VSCode-Vanila/)**, (2) conectarte a bases de datos PostgreSQL remotas y locales aplicando los conceptos transversales de conexión de la [Unidad 3 — Página Principal](../Unidad-SQL/), y (3) escribir, ejecutar y versionar tus scripts SQL de forma consciente con SQLTools y Git.
 
 ---
 

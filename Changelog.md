@@ -12,6 +12,24 @@ Todos los cambios notables en este repositorio de monitoría serán documentados
 
 ---
 
+## [2.5.0] - 2026-12-06
+### ✨ Añadido
+- **Diseño MYSD:** diagramas de consultas gerenciales y operativas (con sus historias de usuario), diseño físico de datos, componentes y seguridad.
+- **Diseño DOPO:** diagrama de casos de uso con la historia de usuario de cada método y la clase `BatallaNavalException` en el código.
+- Sección **📚 Verificación y Recursos Adicionales** en las páginas de la Unidad 5, como en las demás unidades.
+
+### 🔧 Modificado
+- **Encabezado uniforme en todas las unidades:** línea de fundamentos, monitoría y nota con los **Resultados de Aprendizaje**. PostgreSQL en VS Code, Análisis en Eclipse y Análisis en VS Code pasan de *prerrequisitos* a resultados de aprendizaje sin perder su información; los dos últimos dejan el prefijo "S3 & S4".
+- **Unidad 5:** el caso y el ciclo de vida se redactan como resultados de aprendizaje, y las diapositivas y el proyecto Astah pasan a la sección **🖼️ Material de Apoyo Visual**.
+- **Diagramas de la wiki y de las diapositivas alineados con los proyectos Astah** y reorganizados para que las relaciones no se crucen:
+  - Secuencias que arrancan en `jugador : Jugador`, con barras de activación, numeración anidada (`1`, `1.1`, `1.1.1`), nota roja **L,P,A** y lanzamiento como `«create»` de la excepción.
+  - Dominio, presentación (`PanelTablero`), paquetes y mapa de memoria de DOPO; conceptos por gran concepto, funciones y Modelo Mini (PK en rojo, UK en azul punteado, FK en verde) de MYSD.
+- Código Java de DOPO (wiki y diapositivas) con las excepciones que muestran sus diagramas de secuencia.
+
+### 🐛 Corregido
+- El botón de modo claro / oscuro queda centrado verticalmente en la barra superior.
+- El logo de la Escuela en el pie de página se ve en blanco en modo oscuro.
+
 ## [2.4.0] - 2026-12-05
 ### ✨ Añadido
 - **Proyecto Astah DOPO completo** con la notación de los proyectos de referencia del curso:

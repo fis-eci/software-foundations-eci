@@ -6,12 +6,12 @@ nav_order: 1
 permalink: /Unidad-Analisis-Eclipse/
 ---
 
-# ☕ S3 & S4: Análisis de Software en Eclipse IDE
+# ☕ Análisis de Software en Eclipse IDE
 > **Línea de Fundamentos de Ingeniería de Software** | *IS-FUNDAMENTOS*
 > Monitoría de **DOPO (Desarrollo Orientado por Objetos)** 🎓
 
 {: .note }
-> **Prerrequisito:** Haber estudiado la teoría y el ejemplo de la [Unidad 4 — Página Principal](../Unidad-Analisis/). Esta página cubre exclusivamente la instalación del entorno y la ejecución de los cuatro análisis dentro de **Eclipse IDE**.
+> **Resultados de Aprendizaje:** Al finalizar esta sub-unidad, estarás en capacidad de (1) instalar y configurar **Eclipse IDE** con los plugins de análisis, (2) ejecutar dentro de Eclipse los cuatro análisis (SonarLint, PMD, JaCoCo y PIT) aplicando la teoría y el ejemplo de la [Unidad 4 — Página Principal](../Unidad-Analisis/), y (3) llevar tu proyecto inicial de BlueJ a Eclipse para cerrarlo con su análisis final.
 
 ---
 

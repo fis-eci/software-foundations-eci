@@ -6,12 +6,12 @@ nav_order: 2
 permalink: /Unidad-Analisis-VSC/
 ---
 
-# 💻 S3 & S4: Análisis de Software en Visual Studio Code
+# 💻 Análisis de Software en Visual Studio Code
 > **Línea de Fundamentos de Ingeniería de Software** | *IS-FUNDAMENTOS*
 > Monitoría de **DOPO (Desarrollo Orientado por Objetos)** 🎓
 
 {: .note }
-> **Prerrequisitos:** (1) Haber estudiado la teoría y el ejemplo de la [Unidad 4 — Página Principal](../Unidad-Analisis/). (2) Tener VS Code configurado según la **[Guía VS Code Vainilla](../VSCode-Vanila/)** — ahí encontrarás la instalación de extensiones y el `settings.json` completo para DOPO.
+> **Resultados de Aprendizaje:** Al finalizar esta sub-unidad, estarás en capacidad de (1) preparar VS Code para DOPO con la instalación de extensiones y el `settings.json` completo de la **[Guía VS Code Vainilla](../VSCode-Vanila/)**, (2) ejecutar en VS Code los cuatro análisis (SonarLint, PMD, JaCoCo y PIT) aplicando la teoría y el ejemplo de la [Unidad 4 — Página Principal](../Unidad-Analisis/), y (3) cerrar tu proyecto inicial en VS Code con su análisis final.
 
 ---
 

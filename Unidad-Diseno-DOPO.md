@@ -11,11 +11,7 @@ permalink: /Unidad-Diseno-DOPO/
 > Monitoría de **DOPO (Desarrollo Orientado por Objetos)** 🎓
 
 {: .note }
-> **Caso:** Batalla N (batalla naval). **Ciclo de vida:** iterativo + incremental, donde los **ciclos son versiones del sistema** y dentro de cada ciclo el desarrollo es **por comportamiento**: método → diagrama de clases → diagrama de secuencia → código.
-
-> 🚀 **Diapositivas de la Unidad:** [Presentación Interactiva - Diseño con Astah DOPO](https://fis-eci.github.io/software-foundations-eci-slides/DisenoDOPO-presentation.html)
-
-> 📐 **Proyecto Astah de referencia:** [DOPO-Batalla-Naval.asta]({{ '/assets/astah/DOPO-Batalla-Naval.asta' | relative_url }}) — los 17 diagramas de esta página (paquetes, presentación, dominio en sus 4 versiones, 10 diagramas de secuencia y mapa de memoria) listos para abrir en Astah y contrastar con tu diseño.
+> **Resultados de Aprendizaje:** Al finalizar esta sub-unidad, estarás en capacidad de diseñar con Astah el caso **Batalla N** (batalla naval) siguiendo el ciclo de vida **iterativo + incremental** de DOPO, donde los **ciclos son versiones del sistema** y dentro de cada ciclo el desarrollo es **por comportamiento**: método → diagrama de clases → diagrama de secuencia → código.
 
 ---
 
@@ -34,7 +30,7 @@ permalink: /Unidad-Diseno-DOPO/
 BatallaN.asta
 ├── Package Diagram                   (presentation → domain)
 ├── 📦 presentation
-│   └── Class Diagram                 (BatallaNavalGUI)
+│   └── Class Diagram                 (BatallaNavalGUI · PanelTablero)
 ├── 📦 domain
 │   ├── Class Diagram                 (versión actual del dominio)
 │   ├── BatallaNavalException         (constantes con los mensajes de error)
@@ -96,6 +92,22 @@ En el juego batalla naval una serie de **flotas** compiten entre sí para tomar 
 {: .highlight }
 > Los métodos de un mismo grupo (1 y 2) se resuelven en orden: `esBuenAtaque` reutiliza `seranDestruidas` y `problemaEnAire` reutiliza `enAire`.
 
+### Casos de uso
+
+![Casos de uso]({{ '/assets/diagramas/dopo-casos-uso.svg' | relative_url }})
+
+| Ciclo | Caso de uso · historia de usuario | Método |
+| :--- | :--- | :--- |
+| 2 | **Consultar el número de máquinas:** Como jugador, quiero consultar cuántas máquinas (portaaviones, barcos y aviones) tiene mi flota, para poder conocer su tamaño antes de planear un ataque. | `numeroMaquinas()` |
+| 2 | **Verificar si hay suficientes marinos:** Como jugador, quiero saber si mi flota tiene suficientes marinos para conducir todas sus máquinas (portaaviones 5, barco 4, avión 2), para poder decidir si debo reclutar más antes de combatir. | `suficientesMarinos()` |
+| 2 | **Consultar el alias de la flota:** Como jugador, quiero consultar cuántas otras flotas del tablero tienen el mismo nombre que la mía, para poder evitar confusiones entre flotas homónimas. | `alias()` |
+| 2 | **Consultar la disponibilidad en portaaviones:** Como jugador, quiero consultar cuántos aviones adicionales se pueden cargar en los portaaviones de mi flota, para poder saber si puedo recibir más aviones. | `disponibilidadEnPortaaviones()` |
+| 2 | **Mover los barcos de la flota:** Como jugador, quiero mover todos los barcos de mi flota una distancia en longitud y latitud, para poder reposicionarlos dentro del tablero cuando sea posible. | `muevase(dLon, dLat)` |
+| 3 | **Consultar las máquinas que serán destruidas:** Como jugador, quiero consultar qué máquinas de mi flota se verían afectadas por una explosión en agua, para poder anticipar mis bajas. | `seranDestruidas(lon, lat)` |
+| 3 | **Verificar si es un buen ataque:** Como jugador, quiero verificar si una ubicación es adecuada para un ataque en agua (destruye enemigos sin causar bajas propias), para poder atacar sin dañar mi flota. | `esBuenAtaque(lon, lat)` |
+| 4 | **Consultar los aviones enemigos en el aire:** Como jugador, quiero consultar las placas de los aviones enemigos que están volando, para poder identificar amenazas aéreas. | `enAire()` |
+| 4 | **Verificar si hay problema en el aire:** Como jugador, quiero saber si alguno de mis aviones tiene la misma placa que un avión enemigo en el aire, para poder evitar confundirlos. | `problemaEnAire()` |
+
 ---
 
 ## 4️⃣ Diseño detallado
@@ -145,31 +157,55 @@ public static void setPuntaje(int puntaje) { PortaAviones.puntaje = puntaje; }
 | `disponibilidadEnPortaaviones()` | ![disponibilidad]({{ '/assets/diagramas/seq-disponibilidad.svg' | relative_url }}) |
 | `muevase(dLon, dLat)` | ![muevase]({{ '/assets/diagramas/seq-muevase.svg' | relative_url }}) |
 
+{: .note }
+> Cada diagrama de secuencia arranca en `jugador : Jugador`, numera sus mensajes de forma anidada (`1`, `1.1`, `1.1.1`…) y lleva la nota roja **L,P,A** con las excepciones que el método **L**anza, **P**ropaga o **A**tiende. Las constantes de error viven en `BatallaNavalException` (ver el diagrama de clases final).
+
 ```java
+// BatallaNavalException
+public class BatallaNavalException extends Exception {
+    public static final String FLOTA_VACIA = "La flota no tiene máquinas";
+    public static final String SIN_TABLERO = "La flota no está en un tablero";
+    public static final String SIN_PORTAAVIONES = "La flota no tiene portaaviones";
+    public static final String FUERA_DEL_TABLERO = "La nueva posición sale del tablero [-100, 100]";
+    public static final String COORDENADAS_INVALIDAS = "Las coordenadas están fuera de [-100, 100]";
+
+    public BatallaNavalException(String message) { super(message); }
+}
+
 // Flota
 public int numeroMaquinas() {
     return aviones.size() + portaAviones.size() + barcos.size();
 }
 
-public boolean suficientesMarinos() {
-    int requeridos = portaAviones.size() * PortaAviones.TRIPULANTES
-                   + barcos.size() * Barco.TRIPULANTES
-                   + aviones.size() * Avion.TRIPULANTES;
+public boolean suficientesMarinos() throws BatallaNavalException {          // L FLOTA_VACIA
+    int nP = portaAviones.size(), nB = barcos.size(), nA = aviones.size();
+    if (nP + nB + nA == 0) throw new BatallaNavalException(BatallaNavalException.FLOTA_VACIA);
+    int requeridos = nP * PortaAviones.TRIPULANTES
+                   + nB * Barco.TRIPULANTES
+                   + nA * Avion.TRIPULANTES;
     return marinos.size() >= requeridos;
 }
 
-public int alias() {
+public int alias() throws BatallaNavalException {                         // L SIN_TABLERO
+    if (tablero == null) throw new BatallaNavalException(BatallaNavalException.SIN_TABLERO);
     return tablero.flotasLlamadas(nombre) - 1;   // sin contarse a sí misma
 }
 
-public int disponibilidadEnPortaaviones() {
+public int disponibilidadEnPortaaviones() throws BatallaNavalException {  // L SIN_PORTAAVIONES
+    if (portaAviones.isEmpty()) throw new BatallaNavalException(BatallaNavalException.SIN_PORTAAVIONES);
     int total = 0;
     for (PortaAviones p : portaAviones) total += p.disponibilidad();
     return total;
 }
 
-public void muevase(int dLon, int dLat) {
-    for (Barco b : barcos) b.muevase(dLon, dLat);
+public void muevase(int dLon, int dLat) {                                  // A FUERA_DEL_TABLERO
+    for (Barco b : barcos) {
+        try {
+            b.muevase(dLon, dLat);
+        } catch (BatallaNavalException e) {
+            // ese barco no se mueve y la flota sigue con los demás
+        }
+    }
 }
 
 // Tablero
@@ -185,21 +221,24 @@ public int flotasLlamadas(String nombre) {
 public int disponibilidad() { return capacidad - aviones.size(); }
 
 // Barco
-public void muevase(int dLon, int dLat) { ubicacion.muevase(dLon, dLat); }
+public void muevase(int dLon, int dLat) throws BatallaNavalException {    // P FUERA_DEL_TABLERO
+    ubicacion.muevase(dLon, dLat);
+}
 
 // Posicion
-public void muevase(int dLon, int dLat) {
+public void muevase(int dLon, int dLat) throws BatallaNavalException {    // L FUERA_DEL_TABLERO
     int lon = longitud + dLon, lat = latitud + dLat;
-    if (lon >= Tablero.MINIMO && lon <= Tablero.MAXIMO
-            && lat >= Tablero.MINIMO && lat <= Tablero.MAXIMO) {
-        longitud = lon;
-        latitud = lat;
+    if (lon < Tablero.MINIMO || lon > Tablero.MAXIMO
+            || lat < Tablero.MINIMO || lat > Tablero.MAXIMO) {
+        throw new BatallaNavalException(BatallaNavalException.FUERA_DEL_TABLERO);
     }
+    longitud = lon;
+    latitud = lat;
 }
 ```
 
 {: .note }
-> **Decisión de diseño en `muevase`:** cada barco se mueve si su destino queda dentro del tablero. Si "si es posible" se interpretara como "todos o ninguno", primero habría que verificar todos los destinos y solo después mover.
+> **Decisión de diseño en `muevase`:** cada barco se mueve si su destino queda dentro del tablero. `Posicion` **lanza** `FUERA_DEL_TABLERO`, `Barco` la **propaga** y `Flota` la **atiende**: ese barco no se mueve y la flota sigue con los demás. Si "si es posible" se interpretara como "todos o ninguno", primero habría que verificar todos los destinos y solo después mover.
 
 ### Ciclos 3 y 4 · Ataque en agua y espacio aéreo
 
@@ -215,7 +254,10 @@ public void muevase(int dLon, int dLat) {
 
 ```java
 // Flota
-public ArrayList<Object> seranDestruidas(int lon, int lat) {
+public ArrayList<Object> seranDestruidas(int lon, int lat) throws BatallaNavalException {  // L COORDENADAS_INVALIDAS
+    if (lon < Tablero.MINIMO || lon > Tablero.MAXIMO || lat < Tablero.MINIMO || lat > Tablero.MAXIMO) {
+        throw new BatallaNavalException(BatallaNavalException.COORDENADAS_INVALIDAS);
+    }
     ArrayList<Object> destruidas = new ArrayList<>();
     for (PortaAviones p : portaAviones) if (p.esta(lon, lat)) destruidas.add(p);
     for (Barco b : barcos) if (b.esta(lon, lat)) destruidas.add(b);
@@ -223,7 +265,8 @@ public ArrayList<Object> seranDestruidas(int lon, int lat) {
     return destruidas;
 }
 
-public boolean esBuenAtaque(int lon, int lat) {
+public boolean esBuenAtaque(int lon, int lat) throws BatallaNavalException {  // L SIN_TABLERO · P COORDENADAS_INVALIDAS
+    if (tablero == null) throw new BatallaNavalException(BatallaNavalException.SIN_TABLERO);
     if (!seranDestruidas(lon, lat).isEmpty()) return false;   // sin bajas propias
     int afectadas = 0;
     for (Flota enemiga : tablero.enemigas(this)) {
@@ -232,7 +275,8 @@ public boolean esBuenAtaque(int lon, int lat) {
     return afectadas > 0;                                       // destruye enemigos
 }
 
-public ArrayList<String> enAire() {
+public ArrayList<String> enAire() throws BatallaNavalException {        // L SIN_TABLERO
+    if (tablero == null) throw new BatallaNavalException(BatallaNavalException.SIN_TABLERO);
     ArrayList<String> placas = new ArrayList<>();
     for (Flota enemiga : tablero.enemigas(this)) placas.addAll(enemiga.placasEnAire());
     return placas;
@@ -244,7 +288,7 @@ public ArrayList<String> placasEnAire() {
     return placas;
 }
 
-public boolean problemaEnAire() {
+public boolean problemaEnAire() throws BatallaNavalException {         // P SIN_TABLERO (de enAire)
     ArrayList<String> enemigos = enAire();
     for (String placa : placasEnAire()) {
         if (enemigos.contains(placa)) return true;
@@ -275,6 +319,17 @@ public boolean esta(int lon, int lat) {
 
 ---
 
+## 🖼️ Material de Apoyo Visual
+
+Recorre el diseño de Batalla N versión por versión con las diapositivas interactivas y contrasta tu trabajo con el proyecto de referencia:
+
+{: .highlight }
+> 🚀 **Diapositivas de la Unidad:** [Presentación Interactiva - Diseño con Astah DOPO](https://fis-eci.github.io/software-foundations-eci-slides/DisenoDOPO-presentation.html#1)
+>
+> 📐 **Proyecto Astah de referencia:** [DOPO-Batalla-Naval.asta]({{ '/assets/astah/DOPO-Batalla-Naval.asta' | relative_url }}) — los 18 diagramas del diseño (paquetes, presentación, dominio y sus tres versiones anteriores, casos de uso, mapa de memoria y 10 diagramas de secuencia) listos para abrir en Astah y contrastar con tu diseño.
+
+---
+
 ## ✅ Lista de entrega por versión
 
 * [ ] Package Diagram con `presentation` → `domain`.
@@ -283,3 +338,17 @@ public boolean esta(int lon, int lat) {
 * [ ] Cada mensaje de una secuencia existe como operación en el diagrama de clases.
 * [ ] Código Java idéntico al diseño: mismos nombres, tipos y visibilidades.
 * [ ] Mapa de memoria (diagrama de objetos) del ciclo 1.
+* [ ] Casos de uso con su historia de usuario (`Como jugador, quiero…, para poder…`).
+* [ ] Cada secuencia arranca en el jugador, con numeración anidada y su nota **L,P,A** de excepciones.
+
+---
+
+## 📚 Verificación y Recursos Adicionales
+
+{: .warning }
+> **Pregunta de Verificación:** En `muevase`, `Posicion` lanza `FUERA_DEL_TABLERO`, `Barco` la propaga y `Flota` la atiende. ¿Qué cambiaría en los diagramas de secuencia y en el código si la flota debiera moverse "toda o ninguna", y qué clase tendría que atender la excepción?
+
+**Recursos de referencia:**
+* 🧰 [Astah — sitio oficial y descargas](https://astah.net/)
+* 📘 [Astah — guía de usuario](https://astah.net/support/astah-pro/user-guide/)
+* 📗 [Java — excepciones (The Java Tutorials)](https://docs.oracle.com/javase/tutorial/essential/exceptions/)

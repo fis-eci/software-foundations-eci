@@ -11,11 +11,7 @@ permalink: /Unidad-Diseno-MYSD/
 > Monitoría de **Modelos y Servicios de Datos (MYSD)** 🎓
 
 {: .note }
-> **Caso:** Empresa comercializadora. **Ciclo de vida:** iterativo + incremental, donde los **ciclos son áreas de negocio** y dentro de cada ciclo el desarrollo es **por grandes conceptos**.
-
-> 🚀 **Diapositivas de la Unidad:** [Presentación Interactiva - Diseño con Astah MYSD](https://fis-eci.github.io/software-foundations-eci-slides/DisenoMYSD-presentation.html)
-
-> 📐 **Proyecto Astah de referencia:** [MYSD-Empresa-Comercializadora.asta]({{ '/assets/astah/MYSD-Empresa-Comercializadora.asta' | relative_url }}) — los 6 diagramas de esta página (conceptual general y extendido, bosquejo lógico, funciones, Modelo Mini y componentes/actores) listos para abrir en Astah y contrastar con tu diseño.
+> **Resultados de Aprendizaje:** Al finalizar esta sub-unidad, estarás en capacidad de diseñar con Astah la base de datos del caso **Empresa comercializadora** siguiendo el ciclo de vida **iterativo + incremental** de MYSD, donde los **ciclos son áreas de negocio** y dentro de cada ciclo el desarrollo es **por grandes conceptos**: del diseño conceptual (conceptos, funciones y consultas) al lógico (Modelo Mini) y al físico (datos, componentes y seguridad).
 
 ---
 
@@ -76,9 +72,16 @@ El diseño general solo identifica los **grandes conceptos (GC)** y sus relacion
 
 ### Consultas gerenciales
 
+![Consultas gerenciales]({{ '/assets/diagramas/mysd-consultas-gerenciales.svg' | relative_url }})
+
 | Ciclo | Historia de usuario |
 | :--- | :--- |
 | Ventas | **COMO** Gerente de ventas **QUIERO** consultar el detalle de información de todos los bienes **PARA PODER** determinar incrementos de precio para el año entrante. *(Código, nombre, precio de venta, precio de compra y utilidad esperada, de mayor a menor utilidad.)* |
+| Ventas | **COMO** Gerente de ventas **QUIERO** consultar el total vendido en cada mes **PARA PODER** evaluar el desempeño comercial y planear las metas de venta. *(Mes, número de facturas y total vendido.)* |
+| Ventas | **COMO** Gerente de ventas **QUIERO** consultar los bienes que más se venden **PARA PODER** decidir qué bienes promocionar y de cuáles mantener más existencias. *(Código, nombre, unidades vendidas y total vendido.)* |
+| Ventas | **COMO** Gerente de ventas **QUIERO** consultar los clientes que más compran **PARA PODER** ofrecerles beneficios y fidelizarlos. *(Identificación, nombre, número de compras y total comprado.)* |
+| Ventas | **COMO** Gerente de ventas **QUIERO** consultar los clientes que más clientes nuevos han recomendado **PARA PODER** reconocer a quienes atraen nuevos clientes. *(Identificación, nombre y número de recomendados.)* |
+| Ventas | **COMO** Gerente de ventas **QUIERO** consultar los productos con menos existencias y sus reemplazos **PARA PODER** anticipar las compras a los proveedores. *(Código, nombre, existencias, precio de compra y número de reemplazos.)* |
 | Ventas *(propuesta)* | **COMO** Gerente general **QUIERO** conocer el total vendido por mes **PARA PODER** evaluar el desempeño comercial. |
 | Compras *(propuesta)* | **COMO** Gerente de compras **QUIERO** consultar los proveedores con mayor valor comprado **PARA PODER** negociar mejores condiciones. |
 
@@ -109,10 +112,21 @@ El diseño general solo identifica los **grandes conceptos (GC)** y sus relacion
 
 ![Diagrama de funciones]({{ '/assets/diagramas/mysd-funciones.svg' | relative_url }})
 
+Cada función guarda en su definición las tablas que mantiene; los colores son los de su gran concepto: 🟢 **Bienes**, 🔵 **Clientes**, 🟠 **Facturas**.
+
 ### Consultas operativas
+
+![Consultas operativas]({{ '/assets/diagramas/mysd-consultas-operativas.svg' | relative_url }})
 
 > **COMO** Vendedor **QUIERO** consultar la información completa de un servicio **PARA PODER** definir el monto de un descuento especial.
 > Para el servicio definido (CSERVICIO): costo de mano de obra, costo de productos, costo total, precio de venta y utilidad esperada.
+
+| Actor | Historia de usuario |
+| :--- | :--- |
+| Vendedor | **COMO** Vendedor **QUIERO** consultar las facturas de un cliente **PARA PODER** atender sus reclamos y verificar sus compras. |
+| Vendedor | **COMO** Vendedor **QUIERO** consultar el detalle de una factura **PARA PODER** explicarle al cliente cada uno de los cobros. |
+| Vendedor | **COMO** Vendedor **QUIERO** consultar los productos que pueden reemplazar a un producto **PARA PODER** ofrecer una alternativa cuando no hay existencias. |
+| Cliente | **COMO** Cliente **QUIERO** consultar mis facturas con sus bienes **PARA PODER** llevar el control de lo que he comprado. |
 
 ### Diseño lógico · Bosquejo
 
@@ -127,7 +141,14 @@ El diseño general solo identifica los **grandes conceptos (GC)** y sus relacion
 
 Colores por gran concepto: 🔵 **Clientes** (Clientes, Telefonos) · 🟢 **Bienes** (Bienes, Productos, Servicios, Utilizaciones, Reemplazos) · 🟠 **Facturas** (Facturas, LineasFactura).
 
+Notación: `Tabla (columnas)`; la **PK** va subrayada en rojo, la **UK** subrayada en azul punteado, `!` marca la columna que admite nulos y cada **FK** es una línea verde desde la tabla que la tiene hacia la tabla referenciada.
+
 ### Diseño físico · Datos
+
+![Diseño físico de datos]({{ '/assets/diagramas/mysd-datos.svg' | relative_url }})
+
+* Estereotipos de tabla `«TABLE»` y `«ASSOCIATIVE_TABLE»`; de columna `«PK»`, `«FK»`, `«UNIQUE»`, `«NULLABLE»` y `«CHECK»`, con las restricciones `{key = PK, order = n}` y `{key = FK, table = Tabla}`.
+* Los disparadores son operaciones `«TRIGGER»` con su evento `{event = before insert}`; los índices `«Index»` y las vistas `«View»` dependen de sus tablas.
 
 ```sql
 -- Tablas
@@ -200,6 +221,10 @@ ALTER TABLE Bienes ADD CONSTRAINT CK_BIENES_PRECIO
 
 ![Componentes y actores]({{ '/assets/diagramas/mysd-componentes-actores.svg' | relative_url }})
 
+![Componentes]({{ '/assets/diagramas/mysd-componentes.svg' | relative_url }})
+
+![Seguridad]({{ '/assets/diagramas/mysd-seguridad.svg' | relative_url }})
+
 * **Componentes `PC_`:** un paquete PL/SQL por gran concepto con operaciones `ad_` (adicionar), `mo_` (modificar), `el_` (eliminar) y `co_` (consultar).
 * **Actores `PA_`:** un paquete por actor que expone solo lo que ese usuario puede hacer; se otorga a su rol con `GRANT EXECUTE ON PA_GERENTE_VENTAS TO GERENTE_VENTAS;`.
 
@@ -241,6 +266,17 @@ ORDER BY utilidad DESC;
 
 ---
 
+## 🖼️ Material de Apoyo Visual
+
+Recorre el diseño completo de la empresa comercializadora con las diapositivas interactivas y contrasta tu trabajo con el proyecto de referencia:
+
+{: .highlight }
+> 🚀 **Diapositivas de la Unidad:** [Presentación Interactiva - Diseño con Astah MYSD](https://fis-eci.github.io/software-foundations-eci-slides/DisenoMYSD-presentation.html#1)
+>
+> 📐 **Proyecto Astah de referencia:** [MYSD-Empresa-Comercializadora.asta]({{ '/assets/astah/MYSD-Empresa-Comercializadora.asta' | relative_url }}) — los 10 diagramas del diseño (conceptos y consultas gerenciales; conceptos, funciones y consultas operativas; bosquejo lógico y Modelo Mini; datos, componentes y seguridad) listos para abrir en Astah y contrastar con tu diseño.
+
+---
+
 ## ✅ Lista de entrega del ciclo
 
 * [ ] Modelos `0. General` y `1. Ciclo Ventas` (`1. Conceptual`, `2. Logico`, `3. Fisico`); elementos en `Actores`, `Casos de uso`, `Conceptos`, `Tipos` y `xSQL`.
@@ -249,3 +285,15 @@ ORDER BY utilidad DESC;
 * [ ] Modelo Mini con PK, UK y FK, coloreado por gran concepto.
 * [ ] Datos, componentes `PC_` y actores `PA_` coherentes con las funciones.
 * [ ] Todo nombrado igual en el diagrama, en el SQL y en la documentación.
+
+---
+
+## 📚 Verificación y Recursos Adicionales
+
+{: .warning }
+> **Pregunta de Verificación:** La relación *PuedeReemplazar* es de muchos a muchos entre productos. ¿Por qué necesita su propia tabla `Reemplazos` con dos claves foráneas hacia `Productos`, y qué restricción `CHECK` evita que un producto se registre como reemplazo de sí mismo?
+
+**Recursos de referencia:**
+* 🧰 [Astah — sitio oficial y descargas](https://astah.net/)
+* 📘 [Astah — guía de usuario](https://astah.net/support/astah-pro/user-guide/)
+* 📗 [Oracle Database — SQL Language Reference](https://docs.oracle.com/en/database/oracle/oracle-database/21/sqlrf/)
