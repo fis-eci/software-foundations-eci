@@ -12,6 +12,18 @@ Todos los cambios notables en este repositorio de monitoría serán documentados
 
 ---
 
+## [2.4.0] - 2026-12-05
+### ✨ Añadido
+- **Proyecto Astah DOPO completo** con la notación de los proyectos de referencia del curso:
+  - **Casos de uso**: actor `Jugador` y un caso por método, con su historia de usuario (`Como jugador, quiero…, para poder…`) y coloreados por ciclo.
+  - **`BatallaNavalException`** con las constantes de error (`FLOTA_VACIA`, `SIN_TABLERO`, `SIN_PORTAAVIONES`, `FUERA_DEL_TABLERO`, `COORDENADAS_INVALIDAS`).
+  - **Diagramas de secuencia rehechos**: arrancan en `jugador : Jugador`, numeración anidada (`1`, `1.1`, `1.1.1`), nota roja **L,P,A** (lanza, propaga, atiende) y cada uno colgado de su operación.
+### 🔧 Modificado
+- Diagramas de clases del dominio y de cada versión reorganizados para que las relaciones no se crucen (un solo cruce, inevitable en este grafo).
+- Diagrama de presentación ampliado con `PanelTablero` y los componentes y acciones de `BatallaNavalGUI`.
+- Mapa de memoria del Ciclo 1 redistribuido por niveles (tablero → flotas → máquinas → marinos) sin enlaces que atraviesen objetos.
+- Paquete `Types` renombrado a `Tipos`.
+
 ## [2.3.0] - 2026-12-05
 ### ✨ Añadido
 - **Proyecto Astah MYSD completo** con la estructura y notación de los proyectos de referencia del curso:

@@ -37,22 +37,29 @@ BatallaN.asta
 │   └── Class Diagram                 (BatallaNavalGUI)
 ├── 📦 domain
 │   ├── Class Diagram                 (versión actual del dominio)
-│   ├── Flota.numeroMaquinas          (un Sequence Diagram por método nuevo)
-│   ├── Flota.suficientesMarinos
-│   ├── Flota.alias
-│   ├── Flota.disponibilidadEnPortaaviones
-│   ├── Flota.muevase
-│   ├── Flota.seranDestruidas
-│   ├── Barco.esta
-│   ├── Flota.esBuenAtaque
-│   ├── Flota.enAire
-│   └── Flota.problemaEnAire
+│   ├── BatallaNavalException         (constantes con los mensajes de error)
+│   ├── Flota                         (cada secuencia cuelga de su operación)
+│   │   ├── numeroMaquinas()          › Flota.numeroMaquinas
+│   │   ├── suficientesMarinos()      › Flota.suficientesMarinos
+│   │   ├── alias()                   › Flota.alias
+│   │   ├── disponibilidadEnPortaaviones() › Flota.disponibilidadEnPortaaviones
+│   │   ├── muevase()                 › Flota.muevase
+│   │   ├── seranDestruidas()         › Flota.seranDestruidas
+│   │   ├── esBuenAtaque()            › Flota.esBuenAtaque
+│   │   ├── enAire()                  › Flota.enAire
+│   │   └── problemaEnAire()          › Flota.problemaEnAire
+│   └── Barco
+│       └── esta()                    › Barco.esta
+├── 📦 Casos de uso                   (actor Jugador; historia "Como jugador, quiero…, para poder…")
+│   └── Casos de uso                  (coloreados por ciclo)
 ├── 📦 versiones                      (historia del diseño)
 │   ├── 📦 v1   Class Diagram · Memory Map (Ciclo 1)
 │   ├── 📦 v2   Class Diagram
 │   └── 📦 v3   Class Diagram
-└── 📦 Types                          (java.lang, java.util, javax.swing)
+└── 📦 Tipos                          (java.lang, java.util, javax.swing, java.awt)
 ```
+
+> **Diagramas de secuencia.** Cada uno arranca en el actor `jugador : Jugador` y se despliega desde su línea de vida con numeración anidada (`1`, `1.1`, `1.1.1`…). La nota roja **L,P,A** indica qué excepciones **L**anza, **P**ropaga o **A**tiende el método; el lanzamiento se dibuja como un `«create»` de `e : BatallaNavalException(CONSTANTE)` dentro de su `opt`.
 
 ---
 
