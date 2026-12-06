@@ -32,21 +32,31 @@ permalink: /Unidad-Diseno-MYSD/
 
 ```text
 EmpresaComercializadora.asta
-├── 01 Diseño conceptual
-│   ├── General
-│   │   ├── Conceptos              (diagrama de clases)
-│   │   └── Consultas gerenciales  (historias de usuario)
-│   └── Extendido · Ciclo 1 Ventas
-│       ├── Conceptos              (diagrama de clases)
-│       ├── Funciones              (casos de uso)
-│       └── Consultas operativas   (historias de usuario)
-├── 02 Diseño lógico
-│   └── Modelo Mini                (diagrama de clases)
-└── 03 Diseño físico
-    ├── Datos                      (tablas y restricciones)
-    ├── Componentes                (paquetes PC_)
-    └── Actores                    (paquetes PA_ y roles)
+├── ◈ 0. General                      (modelo)
+│   ├── Conceptos                     (diagrama de clases)
+│   └── ConsultasGerenciales          (historias de usuario)
+├── ◈ 1. Ciclo Ventas                 (modelo, uno por ciclo)
+│   ├── ◈ 1. Conceptual
+│   │   ├── Conceptos                 (diagrama de clases)
+│   │   ├── Funciones                 (casos de uso)
+│   │   └── ConsultasOperativas       (historias de usuario)
+│   ├── ◈ 2. Logico
+│   │   └── Modelo Mini               (diagrama de clases)
+│   └── ◈ 3. Fisico
+│       ├── Datos                     (tablas y restricciones)
+│       └── Componentes               (paquetes PC_ y actores PA_)
+├── 📦 Actores                        (actores de las funciones)
+├── 📦 Casos de uso                   (funciones y consultas)
+├── 📦 Conceptos                      (clases del modelo conceptual)
+├── 📦 Tipos                          (dominios: TipoId, Cadena(20), Moneda…)
+└── 📦 xSQL
+    ├── 📦 Paquetes                   (PC_ y PA_ en PL/SQL)
+    ├── 📦 Tablas                     (tablas del Modelo Mini)
+    └── 📦 Tipos                      (CHAR, NUMBER, VARCHAR…)
 ```
+
+{: .note }
+> Los **modelos** (◈) agrupan los diagramas por ciclo y nivel de diseño; los **paquetes** (📦) guardan los elementos, que los diagramas solo muestran. Así un mismo concepto aparece en varios diagramas sin duplicarse.
 
 ---
 
@@ -231,7 +241,7 @@ ORDER BY utilidad DESC;
 
 ## ✅ Lista de entrega del ciclo
 
-* [ ] Paquetes 01 conceptual (general y extendido), 02 lógico y 03 físico.
+* [ ] Modelos `0. General` y `1. Ciclo Ventas` (`1. Conceptual`, `2. Logico`, `3. Fisico`); elementos en `Actores`, `Casos de uso`, `Conceptos`, `Tipos` y `xSQL`.
 * [ ] Conceptos con tipos, estereotipos `«I»` `«U»`, derivados y multiplicidades.
 * [ ] Funciones con todos los actores; consultas como historias de usuario.
 * [ ] Modelo Mini con PK, UK y FK, coloreado por gran concepto.

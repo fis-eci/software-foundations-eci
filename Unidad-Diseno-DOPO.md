@@ -32,21 +32,26 @@ permalink: /Unidad-Diseno-DOPO/
 
 ```text
 BatallaN.asta
-├── Package Diagram              (presentation → domain)
-├── presentation
-│   └── Class Diagram            (BatallaNavalGUI)
-└── domain
-    ├── Class Diagram            (una vista por versión)
-    └── Sequence Diagrams
-        ├── Flota.numeroMaquinas
-        ├── Flota.suficientesMarinos
-        ├── Flota.alias
-        ├── Flota.disponibilidadEnPortaaviones
-        ├── Flota.muevase
-        ├── Flota.seranDestruidas
-        ├── Flota.esBuenAtaque
-        ├── Flota.enAire
-        └── Flota.problemaEnAire
+├── Package Diagram                   (presentation → domain)
+├── 📦 presentation
+│   └── Class Diagram                 (BatallaNavalGUI)
+├── 📦 domain
+│   ├── Class Diagram                 (versión actual del dominio)
+│   ├── Flota.numeroMaquinas          (un Sequence Diagram por método nuevo)
+│   ├── Flota.suficientesMarinos
+│   ├── Flota.alias
+│   ├── Flota.disponibilidadEnPortaaviones
+│   ├── Flota.muevase
+│   ├── Flota.seranDestruidas
+│   ├── Barco.esta
+│   ├── Flota.esBuenAtaque
+│   ├── Flota.enAire
+│   └── Flota.problemaEnAire
+├── 📦 versiones                      (historia del diseño)
+│   ├── 📦 v1   Class Diagram · Memory Map (Ciclo 1)
+│   ├── 📦 v2   Class Diagram
+│   └── 📦 v3   Class Diagram
+└── 📦 Types                          (java.lang, java.util, javax.swing)
 ```
 
 ---

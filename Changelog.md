@@ -12,6 +12,13 @@ Todos los cambios notables en este repositorio de monitoría serán documentados
 
 ---
 
+## [2.2.1] - 2026-12-05
+### 🔧 Modificado
+- **Proyectos Astah de la Unidad 5 reorganizados** sin cambiar ningún diagrama:
+  - **MYSD:** modelos `0. General` y `1. Ciclo Ventas` (`1. Conceptual`, `2. Logico`, `3. Fisico`) para los diagramas; paquetes `Actores`, `Casos de uso`, `Conceptos`, `Tipos` y `xSQL` (`Paquetes`, `Tablas`, `Tipos`) para los elementos.
+  - **DOPO:** `Package Diagram` en la raíz; `presentation` y `domain` con su diagrama de clases; los diagramas de secuencia en `domain`, nombrados `Clase.metodo`; versiones anteriores en `versiones` (v1 con el mapa de memoria) y clases de Java en `Types`.
+- Esquema Astah de las páginas MYSD y DOPO actualizado a la nueva organización.
+
 ## [2.2.0] - 2026-12-01
 ### ✨ Añadido
 - **Unidad 5: proyectos Astah de referencia** (`assets/astah/`): `MYSD-Empresa-Comercializadora.asta` (6 diagramas) y `DOPO-Batalla-Naval.asta` (17 diagramas), enlazados desde la página de la unidad y desde cada sub-unidad.
