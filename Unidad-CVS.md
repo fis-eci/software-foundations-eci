@@ -55,6 +55,9 @@ Nunca subas archivos binarios, compilados o temporales del IDE. En la raíz de t
 !*.sql
 ```
 
+{: .note }
+> **En DOPO, todo el equipo usa el JDK 21 (LTS).** Como el repositorio solo guarda los `.java`, cada integrante compila en su computador: si uno usa una característica de Java 21 y otro tiene un JDK anterior, el código no le compila. La guía de instalación está en la [Unidad 6](../Unidad-Java/).
+
 ### 2. Mensajes de Commit Significativos
 Un commit debe explicar qué hace y por qué.
 ```diff
