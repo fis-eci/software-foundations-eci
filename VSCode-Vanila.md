@@ -40,6 +40,9 @@ VS Code es una excelente opción como entorno de desarrollo para este curso porq
 | **Coverage Gutters** | Complemento | Visualización de la cobertura generada por JaCoCo en el propio editor |
 | **PMD** | Complemento | Análisis estático para verificar el cumplimiento de reglas de calidad |
 
+{: .note }
+> **Requisito para DOPO:** el **Extension Pack for Java** necesita un JDK instalado. Usa el **JDK 21 (LTS)**, la versión del curso, y compruébalo con `java -version` y `javac -version`. La guía de instalación está en la [Unidad 6: Historia y Ecosistema Java](../Unidad-Java/).
+
 ### 🗄️ Para MYSD — Modelos y Servicios de Datos (SQL)
 
 | Extensión | Tipo | Propósito |
@@ -95,6 +98,7 @@ Aplica estos ajustes abriendo el archivo `settings.json` con `Ctrl+Shift+P` → 
 | **Autocompletado de atributos** | Evitar completado automático de campos | `"editor.suggest.showFields": false` |
 | **Auto-imports** | Fomentar comprensión de dependencias | Deshabilitar importaciones automáticas de Java |
 | **Refactorización automática** | Evitar soluciones automáticas del IDE | Limitar el uso de herramientas de refactorización automática |
+| **JDK del proyecto** | Compilar y ejecutar siempre con la versión del curso (**JDK 21**) | `"java.configuration.runtimes"` (ver abajo) |
 
 ---
 
@@ -127,12 +131,30 @@ Copia y pega este bloque en tu `settings.json` para aplicar toda la configuraci�
 {: .warning }
 > `java.autobuild.enabled` se mantiene en `true` para que VS Code compile el proyecto automáticamente al guardar. Solo las *sugerencias y asistencias* se desactivan, no el proceso de compilación.
 
+### ☕ JDK 21 para DOPO
+
+Primero usa el comando **Java: Configure Java Runtime** (`Ctrl+Shift+P`): si el JDK 21 aparece como el runtime del proyecto, no necesitas nada más. Si no aparece, o tienes varias versiones de Java instaladas, agrega esta clave a tu `settings.json` con la ruta de **tu** JDK 21 (la carpeta de `JAVA_HOME`):
+
+```json
+"java.configuration.runtimes": [
+    {
+        "name": "JavaSE-21",
+        "path": "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.x-hotspot",
+        "default": true
+    }
+]
+```
+
+{: .important }
+> Cambia `path` por la ruta real de tu equipo: en Windows, escribe las barras invertidas dobles (`\\`); en macOS, una ruta como `/Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home`; en Linux, `/usr/lib/jvm/java-21-openjdk-amd64`. Si tu proyecto usa Maven, fija también `<maven.compiler.release>21</maven.compiler.release>` en el `pom.xml`.
+
 ---
 
 ## 🔗 ¿A Dónde ir Después?
 
 Con VS Code configurado, dirígete a la unidad que corresponda a tu curso:
 
+* ☕ **DOPO — Instalación del JDK 21:** [Unidad 6 — Historia y Ecosistema Java](../Unidad-Java/)
 * ☕ **DOPO — Análisis de Software:** [Unidad 4 — Análisis en VS Code](../Unidad-Analisis-VSC/)
 * 🗄️ **MYSD — Bases de Datos:** [Unidad 3 — PostgreSQL en VS Code](../Unidad-SQL-Postgre-VSC/)
 
