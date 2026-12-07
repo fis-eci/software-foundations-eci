@@ -112,6 +112,9 @@ En el juego batalla naval una serie de **flotas** compiten entre sí para tomar 
 
 ## 4️⃣ Diseño detallado
 
+{: .note }
+> El código Java de cada ciclo se escribe y se compila con el **JDK 21 (LTS)**, la versión del curso. Si aún no lo tienes, sigue la guía de instalación de la [Unidad 6](../Unidad-Java/).
+
 ### Ciclo 1 · Mapa de memoria
 
 > LA GRAN FLOTA BLANCA tiene un portaaviones (número 100) que lleva dos aviones en misión de ataque (placas HR100 y JB100), piloteados por Henry Reuterdahl y John Charles Roach. Este portaaviones, cuyo capitán es el almirante Sperry, está al 50% de su capacidad. LA GRAN ARMADA DE CASTILLA tiene un barco (número 900) y un avión (placa PEACE). Pedrarias Dávila y Fernando Villamil son marinos de esta flota; Pedrarias está asignado al barco 900 y Fernando está sin asignación.
@@ -336,7 +339,7 @@ Recorre el diseño de Batalla N versión por versión con las diapositivas inter
 * [ ] Class Diagram de presentación y de dominio actualizados a la versión.
 * [ ] Un Sequence Diagram por método nuevo, nombrado `Clase.metodo`.
 * [ ] Cada mensaje de una secuencia existe como operación en el diagrama de clases.
-* [ ] Código Java idéntico al diseño: mismos nombres, tipos y visibilidades.
+* [ ] Código Java idéntico al diseño: mismos nombres, tipos y visibilidades, y que compile con el **JDK 21**.
 * [ ] Mapa de memoria (diagrama de objetos) del ciclo 1.
 * [ ] Casos de uso con su historia de usuario (`Como jugador, quiero…, para poder…`).
 * [ ] Cada secuencia arranca en el jugador, con numeración anidada y su nota **L,P,A** de excepciones.
