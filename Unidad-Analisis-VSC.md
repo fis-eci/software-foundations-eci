@@ -28,6 +28,9 @@ Asegúrate de tener instaladas las siguientes extensiones antes de continuar. Si
 | **PMD** | Análisis estático de calidad del código |
 | **SonarLint** | Análisis de diseño en tiempo real |
 
+{: .note }
+> **Requisito:** ten instalado el **JDK 21 (LTS)**, la versión del curso; compruébalo con `java -version` y `javac -version`. La guía paso a paso está en la [Unidad 6: Historia y Ecosistema Java](../Unidad-Java/).
+
 ---
 
 ## 🔬 S3: Los Cuatro Análisis en VS Code
@@ -187,6 +190,11 @@ PIT en VS Code se ejecuta como herramienta externa mediante Maven, ya que no exi
 1. `File → Open Folder` → selecciona la carpeta raíz de tu proyecto.
 2. VS Code detectará automáticamente el proyecto Java con **Extension Pack for Java** instalado.
 3. Verifica que no haya errores en la vista **Problems** (`Ctrl+Shift+M`).
+4. Confirma el JDK 21 con el comando **Java: Configure Java Runtime** (`Ctrl+Shift+P`). Si tu proyecto usa Maven, fija la versión en el `pom.xml`, dentro de `<properties>`:
+
+```xml
+<maven.compiler.release>21</maven.compiler.release>
+```
 
 {: .important }
 > Si VS Code no detecta el proyecto, asegúrate de que la carpeta raíz contenga los archivos `.java` o la estructura de paquetes (`src/com/tupackage/`). El Extension Pack for Java necesita ver la estructura de carpetas para construir el proyecto.

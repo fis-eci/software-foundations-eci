@@ -14,6 +14,7 @@ Todos los cambios notables en este repositorio de monitoría serán documentados
 
 ## [2.7.1] - 2026-12-07
 ### 🔧 Modificado
+- **Análisis en VS Code** alineado con la versión del curso: la página y las diapositivas piden el **JDK 21 (LTS)**, con la verificación en *Java: Configure Java Runtime*, `maven.compiler.release` = 21 en el `pom.xml` y enlace a la guía de instalación de la Unidad 6.
 - **Análisis en Eclipse** alineado con la versión del curso: la página y las diapositivas piden el **JDK 21 (LTS)** en lugar de JDK 11 o 17, con el paso para fijar *Compiler compliance level: 21* y enlace a la guía de instalación de la Unidad 6.
 
 ## [2.7.0] - 2026-12-07
