@@ -21,7 +21,7 @@ permalink: /Unidad-POO/
 | **Perfil** | Estudiantes de DOPO que ya escriben clases en Java y ahora deben **pensar en objetos**: decidir qué responsabilidades tiene cada clase y cómo colaboran. |
 | **Nivel de abstracción** | Arquitectónico: del concepto de objeto a los principios y patrones que usa la industria. |
 | **Entorno pedagógico** | Explicación con ejemplos de código y diagramas UML, con pausas de aprendizaje activo. |
-| **Entorno tecnológico** | Java como lenguaje principal; comparaciones con Python, C# y TypeScript. Diagramas en notación UML (como en la [Unidad 5](../Unidad-Diseno-DOPO/)). |
+| **Entorno tecnológico** | Java con el **JDK 21 (LTS)** como lenguaje principal (instalación en la [Unidad 6](../Unidad-Java/)); comparaciones con Python, C# y TypeScript. Diagramas en notación UML (como en la [Unidad 5](../Unidad-Diseno-DOPO/)). |
 
 ## 🧭 Secuencia
 
@@ -492,7 +492,7 @@ Los mismos principios escalan a la arquitectura. En el **diseño por capas**, ca
 * **Métodos cortos que hacen una sola cosa.**
 * **Objetos siempre válidos:** el constructor valida; no hay estados a medio construir.
 * **Encapsula las colecciones:** no devuelvas tu lista interna; devuelve una copia o una vista inmodificable (`List.copyOf(lineas)`).
-* **Prefiere la inmutabilidad** cuando el objeto representa un valor (`final`, sin *setters*; en Java 16+ los `record`).
+* **Prefiere la inmutabilidad** cuando el objeto representa un valor (`final`, sin *setters*; los `record`, estables desde Java 16 e incluidos en el JDK 21 del curso).
 * **Implementa `equals`, `hashCode` y `toString`** cuando los objetos se comparan o se guardan en colecciones (siempre `equals` y `hashCode` juntos).
 * **Excepciones propias del dominio** para los errores del negocio, como `BatallaNavalException` en la [Unidad 5](../Unidad-Diseno-DOPO/).
 * **Pruebas unitarias** de cada comportamiento ([Unidad 2](../Unidad-Pruebas/)) y **análisis estático** del diseño ([Unidad 4](../Unidad-Analisis/)).
@@ -529,7 +529,7 @@ for (Figura f : figuras) {
 
 ### 🌐 La POO es independiente del lenguaje
 
-La misma clase `CuentaBancaria` en cuatro lenguajes: cambia la sintaxis, **no cambian las ideas**.
+La misma clase `CuentaBancaria` en cuatro lenguajes: cambia la sintaxis, **no cambian las ideas**. Todo el código Java de esta unidad compila con el **JDK 21**.
 
 **Java**
 ```java
@@ -619,7 +619,7 @@ class CuentaBancaria {
 
 ## 🛠️ Práctica Guiada: Refactoriza hacia Objetos
 
-Aplica toda la unidad sobre un mismo ejercicio. Escribe el código en tu IDE (BlueJ, Eclipse o VS Code) y verifica cada paso con pruebas unitarias.
+Aplica toda la unidad sobre un mismo ejercicio. Escribe el código en tu IDE (BlueJ, Eclipse o VS Code) con el **JDK 21** y verifica cada paso con pruebas unitarias.
 
 1. **Punto de partida:** escribe el método `area(String tipo, double a, double b)` con el `switch` del ejemplo de *code smells*.
 2. **Abstracción y herencia:** crea la clase abstracta `Figura` con `area()` abstracto y las subclases `Circulo` y `Rectangulo`.

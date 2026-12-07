@@ -14,6 +14,7 @@ Todos los cambios notables en este repositorio de monitoría serán documentados
 
 ## [2.7.1] - 2026-12-07
 ### 🔧 Modificado
+- **Unidad 7: POO:** el entorno tecnológico, la práctica guiada y la nota de `record` indican el **JDK 21 (LTS)** (wiki y diapositivas 2 y 25); todo el código Java de la unidad se verificó compilando con `--release 21`.
 - **Unidad 5: Diseño DOPO:** nota en el diseño detallado y punto de la lista de entrega (wiki y diapositiva de cierre): el código Java de cada ciclo compila con el **JDK 21 (LTS)**, con enlace a la Unidad 6.
 - **Diapositiva de cierre de Diseño DOPO:** la lista de entrega incluye los casos de uso con su historia de usuario y las secuencias que arrancan en el jugador con su nota **L,P,A**, igual que en la wiki.
 - **Unidad 1: Control de Versiones:** nota en la regla del `.gitignore` y en la diapositiva de buenas prácticas: en DOPO todo el equipo compila con el **JDK 21 (LTS)**, con enlace a la Unidad 6.
