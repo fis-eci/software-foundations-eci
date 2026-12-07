@@ -50,6 +50,13 @@ Facilitar la apropiación de conceptos fundamentales de ingeniería mediante rec
 * **[MYSD](../Unidad-Diseno-MYSD/):** Empresa comercializadora — diseño conceptual, lógico (Modelo Mini) y físico, por áreas de negocio.
 * **[DOPO](../Unidad-Diseno-DOPO/):** Batalla N — paquetes, diagramas de clases y de secuencia, por versiones y comportamiento.
 
+### ☕ [Unidad 6: Historia y Ecosistema Java (DOPO)](../Unidad-Java/)
+*Enfoque: Conocer el origen de la herramienta y dejarla lista para trabajar.*
+* **S1: Historia:** De *Oak* (1991) a las versiones LTS actuales, con datos curiosos de la industria.
+* **S2: Ecosistema y Arquitectura:** *Bytecode*, JVM, JDK/JRE/JVM, versiones LTS y distribuciones.
+* **S3: Instalación:** JDK 21, `JAVA_HOME`, `PATH` y configuración de BlueJ, Eclipse y VS Code.
+* **S4: Práctica Guiada:** Instalación completa y primer programa desde la terminal.
+
 ### 💻 [Guía: VS Code Vainilla](../VSCode-Vanila/)
 *Referencia transversal para DOPO y MYSD.*
 * Extensiones para Java (DOPO) y SQL (MYSD).
@@ -61,7 +68,7 @@ Facilitar la apropiación de conceptos fundamentales de ingeniería mediante rec
 ## 🛠️ Entorno Tecnológico
 Para garantizar la modularidad y replicabilidad, trabajamos con:
 * **Control de Versiones:** `Git` & `GitHub`
-* **Desarrollo OO:** `Java` & `BlueJ` → `Eclipse IDE` / `VS Code`
+* **Desarrollo OO:** `Java` (JDK 21 LTS) & `BlueJ` → `Eclipse IDE` / `VS Code`
 * **Bases de Datos:** `Oracle SQL Developer` & `Oracle XE` · `PostgreSQL` en `VS Code` (SQLTools)
 * **Modelado:** Archivos `.asta` (Astah)
 * **Calidad:** `JUnit` · `SonarLint` · `PMD` · `JaCoCo` · `PIT`

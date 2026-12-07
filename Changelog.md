@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "📝 Bitácora de Cambios"
-nav_order: 10
+nav_order: 11
 permalink: /Changelog/
 ---
 
@@ -11,6 +11,17 @@ permalink: /Changelog/
 Todos los cambios notables en este repositorio de monitoría serán documentados en esta página.
 
 ---
+
+## [2.6.0] - 2026-12-07
+### ✨ Añadido
+- **Unidad 6: Historia y Ecosistema Java (DOPO)** con su página en la wiki y su presentación interactiva (19 diapositivas):
+  - **S1 · Historia:** del Green Project y *Oak* (1991) a Java 25 LTS, línea de tiempo de versiones, evolución del mismo código y datos curiosos de la industria.
+  - **S2 · Ecosistema y arquitectura:** `javac` → *bytecode* → JVM (JIT y *garbage collector*), JDK/JRE/JVM, versiones LTS y distribuciones.
+  - **S3 · Instalación:** guía paso a paso del JDK 21 en Windows, macOS y Linux, `JAVA_HOME` y `PATH`, primer programa y configuración de BlueJ, Eclipse y VS Code, con solución de problemas frecuentes.
+- Sección **☕ Historia y Ecosistema Java** en Recursos.
+
+### 🔧 Modificado
+- Home, README y menú lateral incluyen la Unidad 6 (la Guía VS Code Vainilla, Recursos y esta bitácora bajan una posición).
 
 ## [2.5.0] - 2026-12-06
 ### ✨ Añadido

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "📚 Recursos y Bibliografía"
-nav_order: 9
+nav_order: 10
 permalink: /Recursos/
 ---
 
@@ -58,6 +58,12 @@ En esta sección encontrarás el material de referencia oficial y herramientas r
 * ☕ [**Eclipse IDE for Java Developers**](https://www.eclipse.org/downloads/): Descarga del IDE principal para DOPO.
 * 💻 [**Extension Pack for Java — VS Code**](https://marketplace.visualstudio.com/items?itemName=vscjava.vscode-java-pack): Paquete base de soporte Java en VS Code.
 * 🔌 [**PMD para VS Code — Marketplace**](https://marketplace.visualstudio.com/items?itemName=chuckjonas.apex-pmd): Plugin de análisis estático para VS Code.
+
+## ☕ Historia y Ecosistema Java
+* ☕ [**Eclipse Temurin (Adoptium)**](https://adoptium.net/temurin/releases/): JDK gratuito y de código abierto recomendado para DOPO (versión 21 LTS).
+* 🌐 [**OpenJDK**](https://openjdk.org/): Proyecto oficial de código abierto del que parten todas las distribuciones del JDK.
+* 📘 [**Dev.java**](https://dev.java/learn/): Sitio oficial para aprender Java, con tutoriales desde cero.
+* 📜 [**Versiones del JDK y sus JEPs**](https://openjdk.org/projects/jdk/): Qué trae cada versión de Java.
 
 ## 🛠️ Herramientas de la Escuela
 * 📐 [**Astah Community/Student**](https://astah.net/): Para el modelado de diagramas de clase y entidad-relación (.asta).

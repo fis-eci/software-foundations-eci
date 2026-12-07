@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Guía: VS Code Vainilla"
-nav_order: 8
+nav_order: 9
 permalink: /VSCode-Vanila/
 ---
 
