@@ -12,6 +12,10 @@ Todos los cambios notables en este repositorio de monitoría serán documentados
 
 ---
 
+## [2.7.1] - 2026-12-07
+### 🔧 Modificado
+- **Análisis en Eclipse** alineado con la versión del curso: la página y las diapositivas piden el **JDK 21 (LTS)** en lugar de JDK 11 o 17, con el paso para fijar *Compiler compliance level: 21* y enlace a la guía de instalación de la Unidad 6.
+
 ## [2.7.0] - 2026-12-07
 ### ✨ Añadido
 - **Unidad 7: Paradigma Orientado a Objetos (DOPO)** con su página en la wiki y su presentación interactiva (26 diapositivas), a un nivel de abstracción arquitectónico:

@@ -37,6 +37,9 @@ Eclipse es un **IDE (Integrated Development Environment)** de código abierto, a
 3. Acepta la ruta predeterminada y completa la instalación.
 4. En el primer lanzamiento, selecciona o crea un **Workspace** (carpeta donde vivirán tus proyectos).
 
+{: .note }
+> **Requisito:** ten instalado el **JDK 21 (LTS)** antes de crear proyectos; compruébalo con `java -version` y `javac -version`. La guía paso a paso está en la [Unidad 6: Historia y Ecosistema Java](../Unidad-Java/).
+
 ### Paso 2: Instalar los Plugins de Análisis
 
 Accede desde el menú: **Help → Eclipse Marketplace...**
@@ -205,7 +208,7 @@ Este es el flujo completo que seguirás al llevar tu proyecto de BlueJ a Eclipse
 4. Verifica en la vista **Problems** que no haya errores de compilación en rojo.
 
 {: .important }
-> Si Eclipse muestra errores de compilación al importar, verifica que el **JDK** configurado sea compatible con el de BlueJ. Ve a `Window → Preferences → Java → Installed JREs` y añade el JDK 11 o 17.
+> Si Eclipse muestra errores de compilación al importar, verifica que el **JDK** configurado sea el **JDK 21 (LTS)**, la versión del curso. Ve a `Window → Preferences → Java → Installed JREs → Add… → Standard VM`, selecciona la carpeta de tu JDK 21 y márcalo como predeterminado; luego, en `Java → Compiler`, elige **Compiler compliance level: 21**. La instalación del JDK está en la [Unidad 6](../Unidad-Java/).
 
 ### Paso 2: Compilación, Documentación y Ejecución
 
