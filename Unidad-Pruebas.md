@@ -67,6 +67,9 @@ Es el framework estándar de la industria para escribir y ejecutar pruebas repet
 ### Entorno: BlueJ
 BlueJ tiene una integración visual excelente con JUnit. Las clases de prueba se identifican con un **color verde** y permiten ejecutar los casos con un solo clic, mostrando una barra de progreso que nos indica si nuestro código es seguro (Verde) o tiene fallos (Rojo).
 
+{: .note }
+> **Versión de Java del curso: JDK 21 (LTS).** Los instaladores de BlueJ para Windows y macOS incluyen su propio JDK; verifica la versión en **Help → About BlueJ**. Si muestra una versión anterior a Java 21, instala la versión más reciente de BlueJ desde [bluej.org](https://www.bluej.org/). Para compilar y probar fuera de BlueJ (terminal, Eclipse o VS Code), sigue la guía de instalación del JDK 21 de la [Unidad 6](../Unidad-Java/).
+
 ---
 
 ## 🖼️ Material de Apoyo Visual
