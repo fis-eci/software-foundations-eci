@@ -14,6 +14,9 @@ Todos los cambios notables en este repositorio de monitoría serán documentados
 
 ## [2.7.1] - 2026-12-07
 ### 🔧 Modificado
+- **Unidad 4: Análisis de Software** (página principal): nota de que Eclipse y VS Code trabajan con el **JDK 21 (LTS)**, con enlace a la Unidad 6.
+- **Unidad 5: Diseño con Astah** (página principal): el entorno tecnológico indica el **JDK 21** para el código Java de DOPO.
+- **Recursos:** el enlace a Oracle JDK pide la versión 21 (LTS) y remite a Eclipse Temurin como distribución recomendada.
 - **Unidad 7: POO:** el entorno tecnológico, la práctica guiada y la nota de `record` indican el **JDK 21 (LTS)** (wiki y diapositivas 2 y 25); todo el código Java de la unidad se verificó compilando con `--release 21`.
 - **Unidad 5: Diseño DOPO:** nota en el diseño detallado y punto de la lista de entrega (wiki y diapositiva de cierre): el código Java de cada ciclo compila con el **JDK 21 (LTS)**, con enlace a la Unidad 6.
 - **Diapositiva de cierre de Diseño DOPO:** la lista de entrega incluye los casos de uso con su historia de usuario y las secuencias que arrancan en el jugador con su nota **L,P,A**, igual que en la wiki.

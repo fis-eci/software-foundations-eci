@@ -73,4 +73,4 @@ En esta sección encontrarás el material de referencia oficial y herramientas r
 
 ## 🛠️ Herramientas de la Escuela
 * 📐 [**Astah Community/Student**](https://astah.net/): Para el modelado de diagramas de clase y entidad-relación (.asta).
-* 💻 [**Oracle JDK**](https://www.oracle.com/java/technologies/downloads/): Entorno de ejecución para nuestros proyectos Java.
+* 💻 [**Oracle JDK**](https://www.oracle.com/java/technologies/downloads/): Distribución oficial de Oracle. Si la usas, elige la versión **21 (LTS)** del curso; la distribución recomendada es Eclipse Temurin (ver *Historia y Ecosistema Java*).

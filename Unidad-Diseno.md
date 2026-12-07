@@ -21,7 +21,7 @@ has_children: true
 | :--- | :--- |
 | **Perfil** | Estudiantes de MYSD y DOPO que ya modelan conceptos y programan, y ahora deben **diseñar antes de construir**. |
 | **Entorno pedagógico** | Desarrollo de proyectos. |
-| **Entorno tecnológico** | Uso de la herramienta **Astah**. |
+| **Entorno tecnológico** | Uso de la herramienta **Astah**. En DOPO, el código Java del diseño se compila con el **JDK 21 (LTS)** ([Unidad 6](../Unidad-Java/)). |
 | **Recursos** | Dos recursos independientes, uno para MYSD y otro para DOPO, con el mismo propósito. |
 
 ---

@@ -182,6 +182,9 @@ PIT genera el mutante `monto <= saldo` → `monto < saldo` en `retirar`, y la pr
 
 Los cuatro análisis se pueden ejecutar tanto en **Eclipse** como en **Visual Studio Code**. Selecciona el entorno que corresponde a tu configuración:
 
+{: .note }
+> **En ambos entornos se trabaja con el JDK 21 (LTS)**, la versión del curso. Instálalo antes de configurar las herramientas siguiendo la guía de la [Unidad 6: Historia y Ecosistema Java](../Unidad-Java/); los dos entornos explican cómo seleccionarlo.
+
 {: .highlight }
 > ### ☕ [Eclipse — Entorno Principal DOPO](../Unidad-Analisis-Eclipse/)
 > Instalación de Eclipse IDE, plugins SonarLint, PMD, EclEmma y Pitclipse. Flujo completo desde la importación del proyecto BlueJ hasta el análisis final.
