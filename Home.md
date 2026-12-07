@@ -57,6 +57,15 @@ Facilitar la apropiación de conceptos fundamentales de ingeniería mediante rec
 * **S3: Instalación:** JDK 21, `JAVA_HOME`, `PATH` y configuración de BlueJ, Eclipse y VS Code.
 * **S4: Práctica Guiada:** Instalación completa y primer programa desde la terminal.
 
+### 🧩 [Unidad 7: Paradigma Orientado a Objetos (DOPO)](../Unidad-POO/)
+*Enfoque: Los objetos como núcleo del software moderno, en cualquier lenguaje.*
+* **S1: El Paradigma:** Paradigmas de programación, historia de la POO y su papel en la industria.
+* **S2: Conceptos y Pilares:** Objeto, clase y mensaje; abstracción, encapsulamiento, herencia y polimorfismo.
+* **S3: Relaciones:** Asociación, agregación, composición, dependencia, herencia y realización.
+* **S4: Principios:** Cohesión, acoplamiento, GRASP y SOLID.
+* **S5: Patrones:** Catálogo GoF, Strategy, Observer y otros patrones esenciales; capas y MVC.
+* **S6: Buenas Prácticas:** *Code smells*, refactorización y la POO en Java, Python, C# y TypeScript.
+
 ### 💻 [Guía: VS Code Vainilla](../VSCode-Vanila/)
 *Referencia transversal para DOPO y MYSD.*
 * Extensiones para Java (DOPO) y SQL (MYSD).
@@ -70,7 +79,8 @@ Para garantizar la modularidad y replicabilidad, trabajamos con:
 * **Control de Versiones:** `Git` & `GitHub`
 * **Desarrollo OO:** `Java` (JDK 21 LTS) & `BlueJ` → `Eclipse IDE` / `VS Code`
 * **Bases de Datos:** `Oracle SQL Developer` & `Oracle XE` · `PostgreSQL` en `VS Code` (SQLTools)
-* **Modelado:** Archivos `.asta` (Astah)
+* **Modelado:** Archivos `.asta` (Astah) · UML
+* **Diseño:** Principios SOLID y patrones de diseño (GoF)
 * **Calidad:** `JUnit` · `SonarLint` · `PMD` · `JaCoCo` · `PIT`
 
 ---

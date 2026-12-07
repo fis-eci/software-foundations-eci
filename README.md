@@ -30,6 +30,7 @@ permalink: /
   <a class="eci-card" style="--c:#e5534b" href="./Unidad-Analisis/"><span class="eci-card-icon">🔬</span><span class="eci-card-kicker">Unidad 4 · DOPO</span><span class="eci-card-title">Análisis de Software</span><span class="eci-card-text">SonarLint, PMD, JaCoCo y PIT en Eclipse y VS Code.</span><span class="eci-card-go">Abrir unidad →</span></a>
   <a class="eci-card" style="--c:#8b5cf6" href="./Unidad-Diseno/"><span class="eci-card-icon">📐</span><span class="eci-card-kicker">Unidad 5 · MYSD &amp; DOPO</span><span class="eci-card-title">Diseño con Astah</span><span class="eci-card-text">Metodología de diseño con Astah: Empresa comercializadora y Batalla N.</span><span class="eci-card-go">Abrir unidad →</span></a>
   <a class="eci-card" style="--c:#e76f00" href="./Unidad-Java/"><span class="eci-card-icon">☕</span><span class="eci-card-kicker">Unidad 6 · DOPO</span><span class="eci-card-title">Historia y Ecosistema Java</span><span class="eci-card-text">De Oak a Java 25, la JVM y la instalación del JDK paso a paso.</span><span class="eci-card-go">Abrir unidad →</span></a>
+  <a class="eci-card" style="--c:#10b981" href="./Unidad-POO/"><span class="eci-card-icon">🧩</span><span class="eci-card-kicker">Unidad 7 · DOPO</span><span class="eci-card-title">Paradigma Orientado a Objetos</span><span class="eci-card-text">Pilares, relaciones, SOLID y patrones de diseño en cualquier lenguaje.</span><span class="eci-card-go">Abrir unidad →</span></a>
 </div>
 
 ---
@@ -51,6 +52,7 @@ Cada archivo en este repositorio ha sido diseñado con una secuencia didáctica 
 | **[🔬 Unidad 4: Análisis](./Unidad-Analisis/)** | **Análisis de Software** | S1: Teoría (SonarLint, PMD, JaCoCo, PIT), S2: Práctica por ejemplo y S3/S4 en [Eclipse](./Unidad-Analisis-Eclipse/) y [VS Code](./Unidad-Analisis-VSC/). |
 | **[📐 Unidad 5: Diseño](./Unidad-Diseno/)** | **Diseño con Astah** | Metodología de diseño iterativa e incremental con Astah: [MYSD](./Unidad-Diseno-MYSD/) (conceptual, lógico y físico · Empresa comercializadora) y [DOPO](./Unidad-Diseno-DOPO/) (paquetes, clases y secuencia · Batalla N). |
 | **[☕ Unidad 6: Java](./Unidad-Java/)** | **Historia y Ecosistema Java** | S1: Historia (de Oak a las LTS actuales), S2: Ecosistema y arquitectura (JVM, JDK/JRE, LTS) y S3: Instalación y configuración del JDK en BlueJ, Eclipse y VS Code. |
+| **[🧩 Unidad 7: POO](./Unidad-POO/)** | **Paradigma Orientado a Objetos** | S1: El paradigma, S2: Conceptos y pilares, S3: Relaciones entre clases, S4: Principios (GRASP y SOLID), S5: Patrones de diseño y S6: Buenas prácticas y POO en cualquier lenguaje. |
 | **[💻 Guía VS Code Vainilla](./VSCode-Vanila/)** | **Configuración VS Code** | Extensiones para DOPO y MYSD, configuración consciente sin IA y `settings.json` completo. |
 | **[📚 Recursos](./Recursos)** | **Bibliografía** | Enlaces externos, simuladores y documentación oficial. |
 | **[📝 Changelog](./Changelog)** | **Bitácora** | Historial de versiones y mejoras del material educativo. |

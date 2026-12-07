@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "📚 Recursos y Bibliografía"
-nav_order: 10
+nav_order: 11
 permalink: /Recursos/
 ---
 
@@ -64,6 +64,12 @@ En esta sección encontrarás el material de referencia oficial y herramientas r
 * 🌐 [**OpenJDK**](https://openjdk.org/): Proyecto oficial de código abierto del que parten todas las distribuciones del JDK.
 * 📘 [**Dev.java**](https://dev.java/learn/): Sitio oficial para aprender Java, con tutoriales desde cero.
 * 📜 [**Versiones del JDK y sus JEPs**](https://openjdk.org/projects/jdk/): Qué trae cada versión de Java.
+
+## 🧩 Paradigma Orientado a Objetos
+* 📘 [**Object-Oriented Programming Concepts**](https://docs.oracle.com/javase/tutorial/java/concepts/): Los conceptos de la POO explicados en The Java Tutorials de Oracle.
+* 🧰 [**Refactoring.Guru — Patrones de diseño**](https://refactoring.guru/es/design-patterns): Los 23 patrones GoF con diagramas y ejemplos, en español.
+* 👃 [**Refactoring.Guru — Refactorización**](https://refactoring.guru/es/refactoring): *Code smells* y técnicas para corregirlos.
+* 📖 **Design Patterns** (Gamma, Helm, Johnson y Vlissides, 1994), **Clean Code** (Robert C. Martin, 2008) y **Refactoring** (Martin Fowler, 2.ª ed., 2018): la bibliografía clásica del diseño orientado a objetos.
 
 ## 🛠️ Herramientas de la Escuela
 * 📐 [**Astah Community/Student**](https://astah.net/): Para el modelado de diagramas de clase y entidad-relación (.asta).

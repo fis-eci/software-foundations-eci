@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "📝 Bitácora de Cambios"
-nav_order: 11
+nav_order: 12
 permalink: /Changelog/
 ---
 
@@ -11,6 +11,21 @@ permalink: /Changelog/
 Todos los cambios notables en este repositorio de monitoría serán documentados en esta página.
 
 ---
+
+## [2.7.0] - 2026-12-07
+### ✨ Añadido
+- **Unidad 7: Paradigma Orientado a Objetos (DOPO)** con su página en la wiki y su presentación interactiva (26 diapositivas), a un nivel de abstracción arquitectónico:
+  - **S1 · El paradigma:** paradigmas de programación, historia de la POO (de Simula 67 a hoy) y por qué los objetos son el núcleo del software moderno.
+  - **S2 · Conceptos y pilares:** objeto, clase, mensaje y glosario esencial; abstracción, encapsulamiento, herencia y polimorfismo, con un reto para pasar de un `switch` al polimorfismo.
+  - **S3 · Relaciones:** las seis relaciones entre clases con su notación UML y su código, y composición sobre herencia (principio de Liskov).
+  - **S4 · Principios:** cohesión y acoplamiento, DRY, KISS, YAGNI, Ley de Demeter, GRASP y SOLID con inversión de dependencias.
+  - **S5 · Patrones:** el catálogo GoF; Strategy y Observer con diagrama y código; Singleton, Factory Method, Builder, Adapter, Decorator, Composite, Iterator y Template Method; capas y MVC.
+  - **S6 · Buenas prácticas:** *code smells* y su refactorización, la misma clase en Java, Python, C# y TypeScript y una práctica guiada.
+- Seis diagramas UML nuevos en `assets/diagramas/` (`poo-*.svg`).
+- Sección **🧩 Paradigma Orientado a Objetos** en Recursos.
+
+### 🔧 Modificado
+- Home, README y menú lateral incluyen la Unidad 7 (la Guía VS Code Vainilla, Recursos y esta bitácora bajan una posición).
 
 ## [2.6.0] - 2026-12-07
 ### ✨ Añadido
