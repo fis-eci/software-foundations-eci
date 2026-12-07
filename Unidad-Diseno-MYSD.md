@@ -82,7 +82,6 @@ El diseño general solo identifica los **grandes conceptos (GC)** y sus relacion
 | Ventas | **COMO** Gerente de ventas **QUIERO** consultar los clientes que más compran **PARA PODER** ofrecerles beneficios y fidelizarlos. *(Identificación, nombre, número de compras y total comprado.)* |
 | Ventas | **COMO** Gerente de ventas **QUIERO** consultar los clientes que más clientes nuevos han recomendado **PARA PODER** reconocer a quienes atraen nuevos clientes. *(Identificación, nombre y número de recomendados.)* |
 | Ventas | **COMO** Gerente de ventas **QUIERO** consultar los productos con menos existencias y sus reemplazos **PARA PODER** anticipar las compras a los proveedores. *(Código, nombre, existencias, precio de compra y número de reemplazos.)* |
-| Ventas *(propuesta)* | **COMO** Gerente general **QUIERO** conocer el total vendido por mes **PARA PODER** evaluar el desempeño comercial. |
 | Compras *(propuesta)* | **COMO** Gerente de compras **QUIERO** consultar los proveedores con mayor valor comprado **PARA PODER** negociar mejores condiciones. |
 
 ## 3️⃣ División por ciclos
