@@ -12,6 +12,10 @@ Todos los cambios notables en este repositorio de monitoría serán documentados
 
 ---
 
+## [2.7.2] - 2026-12-09
+### ✨ Añadido
+- **Unidad 6: Historia y Ecosistema Java:** video de la práctica guiada ([Historia y Ecosistema Java: instalación del JDK 21 y tu primer programa](https://youtu.be/mgAt8PrO4i0)) enlazado en la wiki y en la diapositiva 18, con su miniatura.
+
 ## [2.7.1] - 2026-12-07
 ### 🔧 Modificado
 - **Unidad 4: Análisis de Software** (página principal): nota de que Eclipse y VS Code trabajan con el **JDK 21 (LTS)**, con enlace a la Unidad 6.

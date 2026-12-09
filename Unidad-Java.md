@@ -324,7 +324,7 @@ javap -c Hola        # (opcional) muestra el bytecode que ejecuta la JVM
 * **Herramientas:** Eclipse Temurin (JDK 21), terminal, BlueJ, Eclipse IDE y VS Code.
 * **Conceptos aplicados:** JDK vs. JRE, `JAVA_HOME`, `PATH`, compilación con `javac` y ejecución en la JVM.
 
-📺 **Ver el Video:** *Próximamente.*
+📺 **Ver el Video:** [Historia y Ecosistema Java: instalación del JDK 21 y tu primer programa (DOPO)](https://youtu.be/mgAt8PrO4i0)
 
 ### ⏳ Contenido del Video
 * Verificar si ya hay Java instalado (`java -version`, `javac -version`).
