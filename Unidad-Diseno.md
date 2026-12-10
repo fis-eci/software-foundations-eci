@@ -50,7 +50,7 @@ Las presentaciones son **actividades estructuradas con pausas** para que tú eje
 | **Estructura de diseño** | Conceptual (general y extendido) → Lógico (Modelo Mini) → Físico (datos, componentes, actores) | Package Diagram → Presentation (Class Diagram) → Domain (Class + Sequence Diagram) |
 | **Ciclos** | Áreas de negocio, por **grandes conceptos** | Versiones del sistema, por **comportamiento** |
 | **Página** | [Diseño con Astah · MYSD](../Unidad-Diseno-MYSD/) | [Diseño con Astah · DOPO](../Unidad-Diseno-DOPO/) |
-| **Presentación** | [17 diapositivas](https://fis-eci.github.io/software-foundations-eci-slides/DisenoMYSD-presentation.html) | [22 diapositivas](https://fis-eci.github.io/software-foundations-eci-slides/DisenoDOPO-presentation.html) |
+| **Presentación** | [18 diapositivas](https://fis-eci.github.io/software-foundations-eci-slides/DisenoMYSD-presentation.html) | [23 diapositivas](https://fis-eci.github.io/software-foundations-eci-slides/DisenoDOPO-presentation.html) |
 | **Proyecto Astah** | [MYSD-Empresa-Comercializadora.asta]({{ '/assets/astah/MYSD-Empresa-Comercializadora.asta' | relative_url }}) · 10 diagramas | [DOPO-Batalla-Naval.asta]({{ '/assets/astah/DOPO-Batalla-Naval.asta' | relative_url }}) · 18 diagramas |
 
 {: .highlight }
@@ -62,6 +62,19 @@ Las presentaciones son **actividades estructuradas con pausas** para que tú eje
 
 {: .warning }
 > **Pregunta de Verificación:** MYSD divide sus ciclos por **áreas de negocio** y DOPO por **versiones del sistema**. ¿Qué artefacto de Astah se diseña primero en cada ciclo de cada curso, y por qué ese orden permite que el diseño crezca de forma incremental sin rehacer lo anterior?
+
+**Ejercicio práctico:** Escribe, en orden, los artefactos que diseñarías en Astah para el primer ciclo de **tu** curso.
+
+<details markdown="1">
+<summary>Ver la respuesta esperada (intenta primero)</summary>
+
+- **MYSD:** primero el **diseño conceptual** del ciclo (conceptos del modelo `0. General` y consultas gerenciales), luego el extendido (funciones y consultas operativas), después el **lógico** (Modelo Mini) y por último el **físico** (datos, componentes y seguridad).
+- **DOPO:** primero el **Package Diagram** (`presentation` → `domain`), luego los **diagramas de clases** de la versión y, por cada método nuevo, su **diagrama de secuencia** y su código.
+
+Se empieza por lo más abstracto porque los artefactos siguientes se derivan de él: cada ciclo agrega conceptos (MYSD) o comportamiento (DOPO) sin rehacer lo ya diseñado.
+
+</details>
+
 
 **Recursos de referencia:**
 * 🧰 [Astah — sitio oficial y descargas](https://astah.net/)

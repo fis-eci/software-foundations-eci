@@ -236,6 +236,43 @@ code, pre, kbd { font-variant-ligatures: none; font-feature-settings: 'liga' 0, 
   @for $i from 1 through 8 { &:nth-child(#{$i}) { animation-delay: #{$i * 60}ms; } }
 }
 
+// ---------- Progress tutor (_includes/eci-progress.html) ----------
+.isf-bar {
+  display: block; height: 6px; border-radius: 999px; overflow: hidden;
+  background: rgba($eci-muted, .22);
+  span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, $eci-red, $eci-accent); transition: width .5s $eci-ease; }
+}
+.isf-progress {
+  margin: 1.2rem 0 1.6rem; padding: .9rem 1.1rem; border-radius: 14px;
+  border: 1px solid $border-color; background: $eci-surface;
+  .isf-head { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: .5rem; font-size: .92rem; }
+  .isf-head span { color: $eci-muted; font-variant-numeric: tabular-nums; }
+  p { margin: .6rem 0 0; font-size: .88rem; color: $eci-muted; }
+  .isf-done { color: $body-heading-color; font-weight: 600; }
+  .isf-reset { margin-top: .6rem; padding: 0; border: 0; background: none; color: $eci-muted; font-size: .78rem; text-decoration: underline; cursor: pointer; }
+}
+.isf-check {
+  display: flex; align-items: center; gap: .6rem; flex-wrap: wrap;
+  margin: 1rem 0 1.4rem; padding-top: .7rem; border-top: 1px dashed $border-color; font-size: .88rem;
+  button {
+    padding: .35rem .8rem; border-radius: 999px; cursor: pointer; font: inherit; font-size: .85rem;
+    border: 1px solid $border-color; background: $eci-surface-2; color: $body-text-color;
+    transition: border-color .25s ease, background-color .25s ease;
+    &:hover { border-color: $eci-accent; }
+  }
+  [data-yes] { border-color: rgba($eci-accent, .6); color: $eci-accent; font-weight: 600; }
+  [data-undo] { padding: .2rem .6rem; font-size: .78rem; color: $eci-muted; }
+  .isf-ok { color: #2e9d58; font-weight: 600; }
+  .isf-q { font-weight: 600; color: $body-heading-color; }
+  .isf-review { flex-basis: 100%; margin-top: .3rem; padding: .6rem .8rem; border-radius: 10px; background: rgba($eci-accent, .08); }
+}
+.main-content .eci-card .isf-card { display: flex; flex-direction: column; gap: .3rem; margin-top: .5rem; small { font-size: .75rem; color: $eci-muted; } }
+.isf-nav {
+  margin-left: .4rem; padding: 0 .35rem; border-radius: 6px; font-size: .68rem; font-weight: 700;
+  color: $eci-muted; border: 1px solid $border-color; vertical-align: middle;
+  &.full { color: #2e9d58; border-color: rgba(#2e9d58, .5); }
+}
+
 // ---------- Footer ----------
 .site-footer {
   color: $eci-muted;
@@ -254,6 +291,6 @@ code, pre, kbd { font-variant-ligatures: none; font-feature-settings: 'liga' 0, 
 
 // ---------- Print ----------
 @media print {
-  .eci-theme-toggle, .eci-actions { display: none !important; }
+  .eci-theme-toggle, .eci-actions, .isf-check, .isf-progress, .isf-nav { display: none !important; }
   .eci-hero, .eci-card { box-shadow: none; }
 }

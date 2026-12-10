@@ -342,6 +342,25 @@ javap -c Hola        # (opcional) muestra el bytecode que ejecuta la JVM
 {: .warning }
 > **Pregunta de Verificación:** Un compañero compila `Hola.java` con JDK 21 y te envía `Hola.class`. Tú lo ejecutas con Java 17 y obtienes `UnsupportedClassVersionError`. Explica qué parte de la arquitectura de Java detecta el problema, por qué *Write Once, Run Anywhere* no se cumple en este caso y qué comandos usarías para diagnosticarlo y resolverlo.
 
+**Ejercicio práctico:** Reproduce el error: compila `Hola.java` para Java 21, revisa la versión de la clase y vuelve a compilar para que funcione en Java 17.
+
+<details markdown="1">
+<summary>Ver la respuesta esperada (intenta primero)</summary>
+
+La JVM de Java 17 lee el número de versión del archivo `.class` al **cargar** la clase (*class loader*) y rechaza versiones mayores a 61. WORA se cumple para el *bytecode* de una versión igual o menor a la de la JVM, no para una más nueva.
+
+```bash
+javac --release 21 Hola.java
+javap -v Hola.class | findstr major    # Windows (macOS/Linux: grep major)  → major version: 65
+java -version                          # muestra la JVM que estás usando
+javac --release 17 Hola.java           # compila para Java 17 → major version: 61
+```
+
+La solución correcta en el curso es que todos usen el **JDK 21**; compilar con `--release 17` solo sirve si el código no usa nada posterior a Java 17.
+
+</details>
+
+
 **Recursos de referencia:**
 * ☕ [Eclipse Temurin — descargas (Adoptium)](https://adoptium.net/temurin/releases/)
 * 💻 [Oracle JDK — descargas](https://www.oracle.com/java/technologies/downloads/)

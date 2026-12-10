@@ -132,6 +132,30 @@ Para evidenciar el logro del objetivo, revisa estos tutoriales donde resolvemos 
 {: .warning }
 > **Pregunta de Verificación:** Si tú y tu compañero modifican la misma línea de código en ramas distintas y ambos intentan fusionarla a `main`, ¿qué sucede y cómo se resuelve basándote en la teoría de grafos?
 
+**Ejercicio práctico:** En un repositorio de prueba crea dos ramas desde `main`, cambia **la misma línea** del mismo archivo en cada una y fusiónalas en `main`. Resuelve el conflicto que aparece.
+
+<details markdown="1">
+<summary>Ver la respuesta esperada (intenta primero)</summary>
+
+La primera fusión es un avance rápido; la segunda produce `CONFLICT (content)` porque las dos ramas cambiaron la misma línea desde el mismo ancestro común: Git no puede crear automáticamente el vértice de fusión (un commit con dos padres) y te pide decidir.
+
+```bash
+git switch -c rama-perez        # cambia la línea 3 de README.md
+git commit -am "docs: versión de Pérez"
+git switch main
+git switch -c rama-gomez        # cambia la misma línea 3
+git commit -am "docs: versión de Gómez"
+git switch main
+git merge rama-perez            # Fast-forward
+git merge rama-gomez            # CONFLICT (content): Merge conflict in README.md
+# Edita README.md, elige el contenido final y borra <<<<<<< ======= >>>>>>>
+git add README.md
+git commit                      # crea el commit de fusión con dos padres
+```
+
+</details>
+
+
 **Enlaces de interés:**
 * 🌐 [Learn Git Branching (Interactivo)](https://learngitbranching.js.org/)
 * 📘 [Documentación oficial de Git](https://git-scm.com/doc)

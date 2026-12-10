@@ -351,6 +351,30 @@ Recorre el diseño de Batalla N versión por versión con las diapositivas inter
 {: .warning }
 > **Pregunta de Verificación:** En `muevase`, `Posicion` lanza `FUERA_DEL_TABLERO`, `Barco` la propaga y `Flota` la atiende. ¿Qué cambiaría en los diagramas de secuencia y en el código si la flota debiera moverse "toda o ninguna", y qué clase tendría que atender la excepción?
 
+**Ejercicio práctico:** Diseña la versión "toda o ninguna" de `Flota.muevase`: escribe el código y di qué clase lanza, cuál propaga y cuál atiende la excepción.
+
+<details markdown="1">
+<summary>Ver la respuesta esperada (intenta primero)</summary>
+
+Primero se verifican **todos** los destinos y solo después se mueve; si uno falla, ningún barco se mueve y la excepción llega a la interfaz:
+
+```java
+// Flota: P (propaga)
+public void muevase(int dLon, int dLat) throws BatallaNavalException {
+    for (Barco b : barcos) b.verifiqueMovimiento(dLon, dLat);   // lanza si alguno sale
+    for (Barco b : barcos) b.muevase(dLon, dLat);               // ya no puede fallar
+}
+// Barco: P (propaga)
+public void verifiqueMovimiento(int dLon, int dLat) throws BatallaNavalException {
+    ubicacion.verifiqueMovimiento(dLon, dLat);
+}
+```
+
+`Posicion` **lanza** `FUERA_DEL_TABLERO`, `Barco` y `Flota` **propagan** y `BatallaNavalGUI` **atiende** (muestra el mensaje). En los diagramas de secuencia aparecen dos fragmentos `loop`: uno de verificación y otro de movimiento, y la nota L,P,A cambia de acuerdo con ello.
+
+</details>
+
+
 **Recursos de referencia:**
 * 🧰 [Astah — sitio oficial y descargas](https://astah.net/)
 * 📘 [Astah — guía de usuario](https://astah.net/support/astah-pro/user-guide/)

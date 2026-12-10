@@ -131,6 +131,29 @@ Para evidenciar el logro del objetivo, revisa estos tutoriales donde configuramo
 {: .warning }
 > **Pregunta de Verificación:** ¿Cuál es la diferencia principal entre el SID `ORCL` (servidor Granate) y el SID `xe` (local) en términos de la ubicación física de los datos y del contexto de uso?
 
+**Ejercicio práctico:** Crea en tu instancia local (`xe`) una tabla de prueba con una clave foránea hacia otra tabla, inserta dos filas y aplica el protocolo de vaciado.
+
+<details markdown="1">
+<summary>Ver la respuesta esperada (intenta primero)</summary>
+
+```sql
+CREATE TABLE Cursos (codigo VARCHAR2(5) PRIMARY KEY, nombre VARCHAR2(30) NOT NULL);
+CREATE TABLE Inscritos (carne VARCHAR2(10) PRIMARY KEY,
+                        curso VARCHAR2(5) REFERENCES Cursos(codigo));
+INSERT INTO Cursos VALUES ('DOPO', 'Desarrollo Orientado por Objetos');
+INSERT INTO Inscritos VALUES ('1000123456', 'DOPO');
+COMMIT;
+
+-- Vaciado: CASCADE CONSTRAINTS elimina también la FK que apunta a Cursos
+DROP TABLE Cursos CASCADE CONSTRAINTS;
+DROP TABLE Inscritos CASCADE CONSTRAINTS;
+```
+
+En `xe` los datos viven en **tu** computador y solo tú los usas; en `ORCL` (Granate) viven en el servidor de la Escuela, compartido por todos, por eso allí el vaciado es obligatorio al terminar cada sesión.
+
+</details>
+
+
 **Recursos:**
 * 📘 [Descarga de Oracle SQL Developer](https://www.oracle.com/database/sqldeveloper/)
 * 📦 [Oracle Database Express Edition (XE)](https://www.oracle.com/database/technologies/xe-downloads.html)

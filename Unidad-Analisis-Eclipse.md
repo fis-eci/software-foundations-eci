@@ -247,6 +247,29 @@ Para cada uno de los cuatro análisis, sigue este protocolo de cinco etapas:
 {: .warning }
 > **Pregunta de Verificación:** Después de ejecutar PIT, encuentras que el mutante `monto <= saldo → monto < saldo` en el método `retirar()` sobrevivió. ¿Qué prueba unitaria exacta agregarías para eliminarlo? Escríbela completa siguiendo la nomenclatura `shouldXWhenY` y la estructura BDD (Given/When/Then).
 
+**Ejercicio práctico:** Ejecuta Pitclipse sobre `CuentaBancaria` antes y después de agregar tu prueba y compara el número de mutantes *Survived*.
+
+<details markdown="1">
+<summary>Ver la respuesta esperada (intenta primero)</summary>
+
+```java
+@Test
+public void shouldDejarSaldoEnCeroWhenRetirarTodoElSaldo() {
+    // Given: una cuenta con saldo 100
+    CuentaBancaria cuenta = new CuentaBancaria();
+    cuenta.consignar(100.0);
+    // When: se retira exactamente todo el saldo
+    cuenta.retirar(100.0);
+    // Then: el saldo queda en 0
+    assertEquals(0.0, cuenta.getSaldo(), 0.01);
+}
+```
+
+Con el mutante `monto < saldo`, retirar 100 de 100 no hace nada, el saldo queda en 100 y la prueba falla: el mutante pasa de *Survived* a *Killed* y el *Mutation Score* sube.
+
+</details>
+
+
 **Recursos:**
 * 📘 [Eclipse IDE Downloads](https://www.eclipse.org/downloads/)
 * 🔌 [SonarLint para Eclipse — Marketplace](https://marketplace.eclipse.org/content/sonarlint)

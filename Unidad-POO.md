@@ -638,6 +638,35 @@ Aplica toda la unidad sobre un mismo ejercicio. Escribe el código en tu IDE (Bl
 {: .warning }
 > **Pregunta de Verificación:** Tu equipo debe agregar pagos con PSE a una tienda que hoy solo acepta tarjeta, y el método `pagar()` tiene un `if (tipo.equals("TARJETA"))`. ¿Qué **principio SOLID** se está violando, qué **patrón de diseño** propondrías, cómo se vería su **diagrama de clases** y por qué tu solución funcionaría igual en Java, Python o C#?
 
+**Ejercicio práctico:** Escribe la interfaz y las dos clases que reemplazan el `if (tipo.equals("TARJETA"))` y muestra cómo se agrega PSE sin modificar `Tienda`.
+
+<details markdown="1">
+<summary>Ver la respuesta esperada (intenta primero)</summary>
+
+Se viola el principio **abierto/cerrado** (y el de inversión de dependencias): cada medio de pago nuevo obliga a modificar `pagar()`. La solución es el patrón **Strategy**:
+
+```java
+public interface MetodoPago {
+    void pagar(double monto);
+}
+public class PagoTarjeta implements MetodoPago {
+    @Override public void pagar(double monto) { /* cobra con la tarjeta */ }
+}
+public class PagoPse implements MetodoPago {
+    @Override public void pagar(double monto) { /* redirige a PSE */ }
+}
+public class Tienda {
+    private final MetodoPago metodo;
+    public Tienda(MetodoPago metodo) { this.metodo = metodo; }
+    public void cobrar(double monto) { metodo.pagar(monto); }
+}
+```
+
+En el diagrama de clases, `Tienda` tiene una asociación con la interfaz `MetodoPago`, y `PagoTarjeta` y `PagoPse` la **realizan**. Funciona igual en Python (clase abstracta o `Protocol`) o en C# (`interface`), porque la idea es la colaboración entre objetos, no la sintaxis.
+
+</details>
+
+
 **Recursos de referencia:**
 * 📘 [Oracle — Object-Oriented Programming Concepts (The Java Tutorials)](https://docs.oracle.com/javase/tutorial/java/concepts/)
 * ☕ [Dev.java — aprende Java (sitio oficial)](https://dev.java/learn/)

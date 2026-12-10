@@ -123,8 +123,30 @@ public class CuentaBancariaTest {
 
 ## 📚 Verificación y Recursos Adicionales
 
-{: .highlight }
-> **Reto Práctico:** Revisa el código del video y crea la prueba para el método `retirar()`. ¿Qué tipo de aserción usarías para el caso de error donde el usuario intenta retirar más dinero del que tiene en la cuenta?
+{: .warning }
+> **Pregunta de Verificación:** Revisa el código del video y crea la prueba para el método `retirar()`. ¿Qué tipo de aserción usarías para el caso de error donde el usuario intenta retirar más dinero del que tiene en la cuenta?
+
+**Ejercicio práctico:** Escribe la prueba completa del caso de error de `retirar()` siguiendo `shouldXWhenY` y Given/When/Then.
+
+<details markdown="1">
+<summary>Ver la respuesta esperada (intenta primero)</summary>
+
+Si `retirar` ignora un monto mayor al saldo, verifica que el saldo **no cambie** con `assertEquals`:
+
+```java
+@Test
+public void shouldNotRetirarWhenMontoMayorQueSaldo() {
+    CuentaBancaria cuenta = new CuentaBancaria();   // Given: saldo de 100
+    cuenta.consignar(100.0);
+    cuenta.retirar(150.0);                           // When: intenta retirar 150
+    assertEquals(100.0, cuenta.getSaldo(), 0.01);    // Then: el saldo sigue en 100
+}
+```
+
+Si tu `retirar` **lanza** una excepción, la aserción es de excepción: en JUnit 4 `@Test(expected = IllegalArgumentException.class)` y en JUnit 5 `assertThrows(IllegalArgumentException.class, () -> cuenta.retirar(150.0));`.
+
+</details>
+
 
 **Enlaces de interés:**
 * 📘 [Documentación oficial de JUnit 4/5](https://junit.org/)

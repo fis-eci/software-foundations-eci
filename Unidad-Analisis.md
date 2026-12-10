@@ -200,6 +200,36 @@ Los cuatro análisis se pueden ejecutar tanto en **Eclipse** como en **Visual St
 {: .warning }
 > **Pregunta de Verificación:** Un compañero tiene 95% de cobertura de líneas (JaCoCo) pero solo 40% de Mutation Score (PIT). ¿Qué concluyes sobre la calidad de sus pruebas? ¿Qué tipo de casos de prueba le recomendarías agregar y por qué?
 
+**Ejercicio práctico:** Para `retirar(double monto)` del ejemplo, escribe dos pruebas que suban el *Mutation Score* sin cambiar la cobertura de líneas.
+
+<details markdown="1">
+<summary>Ver la respuesta esperada (intenta primero)</summary>
+
+La cobertura alta con mutación baja indica pruebas que **ejecutan** el código pero **no verifican** sus resultados (asserts débiles o ausentes) ni los valores límite. Dos pruebas que matan mutantes:
+
+```java
+@Test
+public void shouldDejarSaldoEnCeroWhenRetirarTodoElSaldo() {
+    CuentaBancaria c = new CuentaBancaria();
+    c.consignar(100.0);
+    c.retirar(100.0);                       // límite: monto == saldo
+    assertEquals(0.0, c.getSaldo(), 0.01);  // mata "<=" → "<" y "-" → "+"
+}
+
+@Test
+public void shouldNotCambiarSaldoWhenRetirarMasQueElSaldo() {
+    CuentaBancaria c = new CuentaBancaria();
+    c.consignar(100.0);
+    c.retirar(150.0);                        // más de lo disponible
+    assertEquals(100.0, c.getSaldo(), 0.01); // mata la negación de "monto <= saldo"
+}
+```
+
+Ojo: el mutante `monto > 0 → monto >= 0` es **equivalente** (retirar 0 no cambia el saldo en ningún caso), así que ninguna prueba puede matarlo.
+
+</details>
+
+
 **Principio para recordar:** Los resultados del análisis apoyan la toma de decisiones, pero **no sustituyen el juicio del ingeniero de software**. Siempre pregúntate: ¿este incidente realmente importa en el contexto de mi proyecto?
 
 **Recursos de referencia:**

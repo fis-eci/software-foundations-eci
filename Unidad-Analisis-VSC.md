@@ -239,6 +239,24 @@ Para cada uno de los cuatro análisis, sigue el protocolo de cinco etapas:
 {: .warning }
 > **Pregunta de Verificación:** Tienes la configuración Vainilla activa pero VS Code sigue mostrando sugerencias de métodos Java. ¿Qué ajuste en `settings.json` es específico para Java y va más allá de la configuración general del editor? ¿Por qué existe una configuración separada para Java y no basta con desactivar `editor.quickSuggestions`?
 
+**Ejercicio práctico:** Abre tu `settings.json` y escribe las claves exactas que desactivan las sugerencias de Java sin detener la compilación automática.
+
+<details markdown="1">
+<summary>Ver la respuesta esperada (intenta primero)</summary>
+
+```json
+{
+    "editor.quickSuggestions": false,
+    "java.completion.enabled": false,
+    "java.autobuild.enabled": true
+}
+```
+
+`editor.quickSuggestions` controla el editor en general, pero las sugerencias de métodos de Java las genera el servidor de lenguaje de la extensión de Java, que tiene su propia clave: `java.completion.enabled`. `java.autobuild.enabled` sigue en `true` para que el proyecto compile al guardar.
+
+</details>
+
+
 **Recursos:**
 * 💻 [Guía VS Code Vainilla — Configuración completa](../VSCode-Vanila/)
 * 📘 [Extension Pack for Java](https://marketplace.visualstudio.com/items?itemName=vscjava.vscode-java-pack)

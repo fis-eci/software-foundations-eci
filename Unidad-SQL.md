@@ -84,6 +84,23 @@ Cuando combines scripts SQL con un proyecto Java bajo control de versiones, aseg
 {: .warning }
 > **Pregunta de Verificación:** ¿Cuál es la diferencia fundamental entre Oracle Database y PostgreSQL en términos de licenciamiento, puerto de red predeterminado y modelo de identificación de la base de datos (SID vs nombre de base de datos)?
 
+**Ejercicio práctico:** Completa, para tu entorno, los cuatro datos de conexión (*Hostname*, *Port*, *SID / Database* y usuario) de Oracle y de PostgreSQL, y explica qué pasa si usas el puerto del otro motor.
+
+<details markdown="1">
+<summary>Ver la respuesta esperada (intenta primero)</summary>
+
+| | Oracle (Granate) | PostgreSQL (local) |
+| :--- | :--- | :--- |
+| Hostname | `granate.is.escuelaing.edu.co` | `localhost` |
+| Port | `1521` | `5432` |
+| Identificador | SID `ORCL` (instancia) | Nombre de la base de datos (por ejemplo `mysd`) |
+| Licencia | Comercial (Oracle XE es gratuita con límites) | Libre (PostgreSQL License) |
+
+Si usas el puerto equivocado no hay ningún servicio escuchando allí (o hay otro motor), así que la herramienta responde con un error de conexión rechazada o de *timeout*: el SQL nunca llega al motor.
+
+</details>
+
+
 **Recursos generales:**
 * 📘 [Descarga de Oracle SQL Developer](https://www.oracle.com/database/sqldeveloper/)
 * 📦 [Oracle Database Express Edition (XE)](https://www.oracle.com/database/technologies/xe-downloads.html)

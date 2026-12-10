@@ -292,6 +292,29 @@ Recorre el diseño completo de la empresa comercializadora con las diapositivas 
 {: .warning }
 > **Pregunta de Verificación:** La relación *PuedeReemplazar* es de muchos a muchos entre productos. ¿Por qué necesita su propia tabla `Reemplazos` con dos claves foráneas hacia `Productos`, y qué restricción `CHECK` evita que un producto se registre como reemplazo de sí mismo?
 
+**Ejercicio práctico:** Escribe la tabla `Reemplazos` completa con su clave primaria, sus dos claves foráneas y la restricción que impide que un producto sea su propio reemplazo.
+
+<details markdown="1">
+<summary>Ver la respuesta esperada (intenta primero)</summary>
+
+Una relación muchos a muchos no cabe como columna en `Productos` (un producto tiene varios reemplazos y es reemplazo de varios), así que necesita una tabla asociativa con una fila por pareja:
+
+```sql
+CREATE TABLE Reemplazos(
+  producto  VARCHAR(5) NOT NULL,
+  reemplazo VARCHAR(5) NOT NULL);
+ALTER TABLE Reemplazos ADD CONSTRAINT PK_REEMPLAZOS PRIMARY KEY(producto, reemplazo);
+ALTER TABLE Reemplazos ADD CONSTRAINT FK_REEMPLAZOS_PRODUCTO
+  FOREIGN KEY(producto) REFERENCES Productos(codigo);
+ALTER TABLE Reemplazos ADD CONSTRAINT FK_REEMPLAZOS_REEMPLAZO
+  FOREIGN KEY(reemplazo) REFERENCES Productos(codigo);
+ALTER TABLE Reemplazos ADD CONSTRAINT CK_REEMPLAZOS_DISTINTOS
+  CHECK (producto <> reemplazo);
+```
+
+</details>
+
+
 **Recursos de referencia:**
 * 🧰 [Astah — sitio oficial y descargas](https://astah.net/)
 * 📘 [Astah — guía de usuario](https://astah.net/support/astah-pro/user-guide/)

@@ -160,7 +160,24 @@ Con VS Code configurado, dirígete a la unidad que corresponda a tu curso:
 
 ---
 
-## 📚 Recursos
+## 📚 Verificación y Recursos Adicionales
+
+{: .warning }
+> **Pregunta de Verificación:** Activaste la configuración Vainilla y VS Code sigue compilando al guardar, pero ya no sugiere métodos de Java. ¿Qué clave lo permite, qué clave desactiva las sugerencias de Java y por qué no basta con `editor.quickSuggestions`?
+
+**Ejercicio práctico:** Abre un proyecto de DOPO en VS Code, ejecuta **Java: Configure Java Runtime** y comprueba que el proyecto usa el JDK 21.
+
+<details markdown="1">
+<summary>Ver la respuesta esperada (intenta primero)</summary>
+
+**Pregunta:** `"java.autobuild.enabled": true` mantiene la compilación al guardar y `"java.completion.enabled": false` apaga las sugerencias de Java. `editor.quickSuggestions` no basta porque las sugerencias de Java no las produce el editor sino el servidor de lenguaje de la extensión de Java, que tiene su propia configuración.
+
+**Ejercicio:** si el proyecto muestra otra versión (por ejemplo `JavaSE-17`), agrega en `settings.json` el bloque `java.configuration.runtimes` de la sección *JDK 21 para DOPO* con la ruta de tu JDK 21 y `"default": true`, recarga la ventana y vuelve a ejecutar el comando. En proyectos Maven, además, fija `<maven.compiler.release>21</maven.compiler.release>` en el `pom.xml`.
+
+</details>
+
+**Recursos:**
+
 
 * 💻 [**Descarga de Visual Studio Code**](https://code.visualstudio.com/)
 * 📘 [**Extension Pack for Java**](https://marketplace.visualstudio.com/items?itemName=vscjava.vscode-java-pack)

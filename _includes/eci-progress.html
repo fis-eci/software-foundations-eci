@@ -1,0 +1,178 @@
+<script>
+  /* Tutor de progreso de IS-FUNDAMENTOS.
+     Cada sección (h2) de una página de unidad se marca como completada; el progreso se guarda
+     solo en el navegador del estudiante (localStorage) y se muestra en la unidad, en la portada
+     y en el menú lateral. La pregunta de verificación ofrece repasar lo pendiente. */
+  (function () {
+    var BASE = '{{ site.baseurl }}';
+    var KEY = 'isf-progress';
+    /* Orden de las unidades y cursos a los que pertenecen (para sugerir la siguiente) */
+    var UNITS = [
+      { id: 'Unidad-CVS', name: 'Unidad 1: Control de Versiones', courses: ['DOPO', 'MYSD'] },
+      { id: 'Unidad-Pruebas', name: 'Unidad 2: Pruebas Unitarias', courses: ['DOPO'] },
+      { id: 'Unidad-SQL', name: 'Unidad 3: Bases de Datos', courses: ['MYSD'], subs: ['Unidad-SQL-Oracle', 'Unidad-SQL-Postgre-VSC'] },
+      { id: 'Unidad-Analisis', name: 'Unidad 4: Análisis de Software', courses: ['DOPO'], subs: ['Unidad-Analisis-Eclipse', 'Unidad-Analisis-VSC'] },
+      { id: 'Unidad-Diseno', name: 'Unidad 5: Diseño con Astah', courses: ['DOPO', 'MYSD'], subs: ['Unidad-Diseno-DOPO', 'Unidad-Diseno-MYSD'] },
+      { id: 'Unidad-Java', name: 'Unidad 6: Historia y Ecosistema Java', courses: ['DOPO'] },
+      { id: 'Unidad-POO', name: 'Unidad 7: Paradigma Orientado a Objetos', courses: ['DOPO'] }
+    ];
+    var SUB_COURSE = { 'Unidad-Diseno-DOPO': 'DOPO', 'Unidad-Diseno-MYSD': 'MYSD' };
+
+    function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+    function save(d) { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {} }
+    function pageKey(path) {
+      var p = (path || location.pathname);
+      if (BASE && p.indexOf(BASE) === 0) p = p.slice(BASE.length);
+      return p.replace(/^\/+|\/+$/g, '').replace(/\.html$/, '');
+    }
+    function unitOf(key) {
+      for (var i = 0; i < UNITS.length; i++) {
+        var u = UNITS[i];
+        if (u.id === key || (u.subs && u.subs.indexOf(key) >= 0)) return u;
+      }
+      return null;
+    }
+    function pct(entry) { return entry && entry.total ? Math.round(100 * entry.done.length / entry.total) : 0; }
+    /* Unidad con sub-unidades: promedio de la página principal y de la sub-unidad más avanzada */
+    function unitPct(u, data) {
+      var main = pct(data[u.id]);
+      if (!u.subs) return data[u.id] ? main : null;
+      var best = null;
+      u.subs.forEach(function (s) { if (data[s]) best = Math.max(best || 0, pct(data[s])); });
+      if (!data[u.id] && best === null) return null;
+      return Math.round(((data[u.id] ? main : 0) + (best || 0)) / 2);
+    }
+    function nextUnits(u, key) {
+      var courses = SUB_COURSE[key] ? [SUB_COURSE[key]] : u.courses;
+      var idx = UNITS.indexOf(u), out = [];
+      courses.forEach(function (c) {
+        for (var i = idx + 1; i < UNITS.length; i++) {
+          if (UNITS[i].courses.indexOf(c) >= 0) { out.push({ course: c, unit: UNITS[i] }); break; }
+        }
+      });
+      return out;
+    }
+    function bar(value) {
+      return '<span class="isf-bar"><span style="width:' + value + '%"></span></span>';
+    }
+    function slug(text, i) {
+      return 'sec-' + i + '-' + text.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').slice(0, 40);
+    }
+
+    function trackUnitPage(key, u) {
+      var main = document.querySelector('.main-content');
+      if (!main) return;
+      var heads = Array.prototype.slice.call(main.querySelectorAll('h2'));
+      if (!heads.length) return;
+      var data = load();
+      var entry = data[key] || { done: [], total: 0 };
+      var ids = heads.map(function (h, i) { return h.id || slug(h.textContent, i); });
+      entry.done = entry.done.filter(function (id) { return ids.indexOf(id) >= 0; });
+      entry.total = ids.length;
+      data[key] = entry; save(data);
+
+      /* Tarjeta de progreso antes de la primera sección */
+      var card = document.createElement('div');
+      card.className = 'isf-progress';
+      heads[0].parentNode.insertBefore(card, heads[0]);
+
+      function render() {
+        var d = load()[key] || entry, value = pct(d);
+        var html = '<div class="isf-head"><b>Tu progreso en esta unidad</b><span>' + value + '% · ' +
+          d.done.length + ' de ' + d.total + ' secciones</span></div>' + bar(value);
+        if (value === 100) {
+          var nx = nextUnits(u, key);
+          html += '<p class="isf-done">¡Unidad completada!' + (nx.length ? ' Sigue con: ' + nx.map(function (n) {
+            return '<a href="' + BASE + '/' + n.unit.id + '/">' + n.unit.name + '</a> (' + n.course + ')';
+          }).join(' · ') : ' Completaste la ruta de tu curso.') + '</p>';
+        } else {
+          var pending = heads.filter(function (h, i) { return d.done.indexOf(ids[i]) < 0; }).slice(0, 3);
+          html += '<p class="isf-next">Siguiente: ' + pending.map(function (h) {
+            return '<a href="#' + h.id + '">' + h.textContent.trim() + '</a>'; }).join(' · ') + '</p>';
+        }
+        html += '<button type="button" class="isf-reset">Reiniciar progreso de esta unidad</button>';
+        card.innerHTML = html;
+        card.querySelector('.isf-reset').addEventListener('click', function () {
+          var all = load(); all[key] = { done: [], total: ids.length }; save(all); render(); paintButtons();
+        });
+      }
+
+      /* Botón al final de cada sección */
+      var buttons = [];
+      heads.forEach(function (h, i) {
+        var id = ids[i];
+        var isVerif = /verificaci/i.test(h.textContent);
+        var box = document.createElement('div');
+        box.className = 'isf-check' + (isVerif ? ' isf-verif' : '');
+        var end = heads[i + 1] || null;
+        if (end) end.parentNode.insertBefore(box, end); else h.parentNode.appendChild(box);
+        buttons.push({ box: box, id: id, verif: isVerif });
+      });
+
+      function toggle(id, value) {
+        var all = load(), e = all[key] || { done: [], total: ids.length };
+        var k = e.done.indexOf(id);
+        if (value && k < 0) e.done.push(id);
+        if (!value && k >= 0) e.done.splice(k, 1);
+        all[key] = e; save(all); render(); paintButtons();
+      }
+      function paintButtons() {
+        var done = (load()[key] || entry).done;
+        buttons.forEach(function (b) {
+          var ok = done.indexOf(b.id) >= 0;
+          if (b.verif) {
+            b.box.innerHTML = ok
+              ? '<span class="isf-ok">✓ Resolviste la pregunta de verificación</span> <button type="button" data-undo>Deshacer</button>'
+              : '<span class="isf-q">¿Resolviste la pregunta de verificación?</span> <button type="button" data-yes>✅ La resolví</button> <button type="button" data-review>🔁 Necesito repasar</button><div class="isf-review" hidden></div>';
+          } else {
+            b.box.innerHTML = ok
+              ? '<span class="isf-ok">✓ Sección completada</span> <button type="button" data-undo>Deshacer</button>'
+              : '<button type="button" data-yes>Marcar sección como completada</button>';
+          }
+          var y = b.box.querySelector('[data-yes]'); if (y) y.onclick = function () { toggle(b.id, true); };
+          var n = b.box.querySelector('[data-undo]'); if (n) n.onclick = function () { toggle(b.id, false); };
+          var r = b.box.querySelector('[data-review]');
+          if (r) r.onclick = function () {
+            var pending = heads.filter(function (h, i) { return done.indexOf(ids[i]) < 0 && !/verificaci/i.test(h.textContent); });
+            var div = b.box.querySelector('.isf-review');
+            div.hidden = false;
+            div.innerHTML = pending.length
+              ? 'Repasa estas secciones y vuelve a intentarlo: ' + pending.map(function (h) {
+                  return '<a href="#' + h.id + '">' + h.textContent.trim() + '</a>'; }).join(' · ')
+              : 'Ya marcaste todas las secciones: vuelve a leer la teoría relacionada con la pregunta y los ejemplos del video.';
+          };
+        });
+      }
+      render(); paintButtons();
+    }
+
+    /* Portada: progreso en cada tarjeta de unidad; menú lateral: porcentaje por página */
+    function decorate() {
+      var data = load();
+      document.querySelectorAll('.eci-card[href]').forEach(function (a) {
+        var u = unitOf(pageKey(new URL(a.getAttribute('href'), location.href).pathname));
+        if (!u) return;
+        var v = unitPct(u, data);
+        var el = document.createElement('span');
+        el.className = 'isf-card';
+        el.innerHTML = v === null ? '<small>Sin empezar</small>' : bar(v) + '<small>' + v + '% completado</small>';
+        a.appendChild(el);
+      });
+      document.querySelectorAll('.nav-list-link[href]').forEach(function (a) {
+        var key = pageKey(new URL(a.getAttribute('href'), location.href).pathname);
+        if (!data[key] || !unitOf(key)) return;
+        var b = document.createElement('span');
+        b.className = 'isf-nav' + (pct(data[key]) === 100 ? ' full' : '');
+        b.textContent = pct(data[key]) + '%';
+        a.appendChild(b);
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      var key = pageKey();
+      var u = unitOf(key);
+      if (u) trackUnitPage(key, u);
+      decorate();
+    });
+  })();
+</script>

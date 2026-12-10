@@ -178,6 +178,23 @@ Para una explicación visual detallada sobre la configuración de VS Code con SQ
 {: .warning }
 > **Pregunta de Verificación:** En PostgreSQL, un compañero ejecuta `DELETE FROM clientes;` sin cláusula `WHERE` en el servidor compartido. ¿Qué consecuencia tiene esto para el resto del equipo? ¿Cómo se podría haber evitado con un buen uso de control de versiones y commits atómicos?
 
+**Ejercicio práctico:** Escribe cómo borrarías **un solo** cliente de forma segura en SQLTools, verificando el resultado antes de confirmarlo.
+
+<details markdown="1">
+<summary>Ver la respuesta esperada (intenta primero)</summary>
+
+```sql
+BEGIN;                                  -- abre una transacción
+DELETE FROM clientes WHERE id = 42;     -- siempre con WHERE sobre la clave primaria
+SELECT count(*) FROM clientes;          -- verifica que solo se borró una fila
+COMMIT;                                 -- o ROLLBACK; si el resultado no es el esperado
+```
+
+Sin `WHERE`, `DELETE` borra todas las filas para todo el equipo que comparte la base. Con el script versionado en Git y commits pequeños, cada cambio queda revisado y se puede reconstruir la base ejecutando de nuevo los scripts anteriores.
+
+</details>
+
+
 **Recursos:**
 * 💻 [Guía VS Code Vainilla — Configuración completa para MYSD](../VSCode-Vanila/)
 * 📘 [SQLTools — VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=mtxr.sqltools)
