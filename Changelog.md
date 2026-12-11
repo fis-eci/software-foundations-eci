@@ -21,7 +21,7 @@ Todos los cambios notables en este repositorio de monitoría serán documentados
 - **Proyectos Astah con notación en inglés:** `MYSD-Empresa-Comercializadora-EN.asta` y `DOPO-Batalla-Naval-EN.asta` (incluidas las notas L,P,A de los diagramas de secuencia), junto a las versiones en español.
 
 ### 🔧 Modificado
-- **Una sola fuente para los diagramas:** la wiki carga los diagramas y el diccionario de notación desde el sitio de las presentaciones, así que ya no guarda copias en `assets/diagramas/`. Un cambio de diagrama se hace una vez (`diagrams/specs.py` en el repositorio de presentaciones) y `tools/sync.py` actualiza diapositivas, wiki y proyectos `.asta`; las notas que solo Astah puede editar las recrea un agente con el servidor MCP de Astah.
+- **Una sola fuente para los diagramas:** la wiki carga los diagramas y el diccionario de notación desde el sitio de las presentaciones, así que ya no guarda copias en `assets/diagramas/`. Un cambio de diagrama se hace una vez (`diagrams/specs.py` en el repositorio de presentaciones) y `tools/sync.py` actualiza diapositivas, wiki y proyectos `.asta`; las notas L,P,A se recrean en su misma posición y, si Astah rechazara alguna, la recrea un agente con el servidor MCP de Astah.
 
 ## [2.7.2] - 2026-12-09
 ### ✨ Añadido
