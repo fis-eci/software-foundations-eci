@@ -51,7 +51,7 @@ Las presentaciones son **actividades estructuradas con pausas** para que tú eje
 | **Ciclos** | Áreas de negocio, por **grandes conceptos** | Versiones del sistema, por **comportamiento** |
 | **Página** | [Diseño con Astah · MYSD](../Unidad-Diseno-MYSD/) | [Diseño con Astah · DOPO](../Unidad-Diseno-DOPO/) |
 | **Presentación** | [18 diapositivas](https://fis-eci.github.io/software-foundations-eci-slides/DisenoMYSD-presentation.html) | [23 diapositivas](https://fis-eci.github.io/software-foundations-eci-slides/DisenoDOPO-presentation.html) |
-| **Proyecto Astah** | [MYSD-Empresa-Comercializadora.asta]({{ '/assets/astah/MYSD-Empresa-Comercializadora.asta' | relative_url }}) · 10 diagramas | [DOPO-Batalla-Naval.asta]({{ '/assets/astah/DOPO-Batalla-Naval.asta' | relative_url }}) · 18 diagramas |
+| **Proyecto Astah** (notación en inglés) | [MYSD-Empresa-Comercializadora-EN.asta]({{ '/assets/astah/MYSD-Empresa-Comercializadora-EN.asta' | relative_url }}) · [versión ES]({{ '/assets/astah/MYSD-Empresa-Comercializadora.asta' | relative_url }}) · 10 diagramas | [DOPO-Batalla-Naval-EN.asta]({{ '/assets/astah/DOPO-Batalla-Naval-EN.asta' | relative_url }}) · [versión ES]({{ '/assets/astah/DOPO-Batalla-Naval.asta' | relative_url }}) · 18 diagramas |
 
 {: .highlight }
 > **Todos los diagramas están completos** en las páginas de cada curso: puedes abrirlos en tamaño real y reproducirlos en Astah con la misma distribución. Además, cada curso tiene su **proyecto `.asta` de referencia** con todos los diagramas ya modelados en Astah: úsalo para **contrastar** tu diseño después de hacerlo, no para reemplazarlo.

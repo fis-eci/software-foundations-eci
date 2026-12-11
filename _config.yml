@@ -3,6 +3,9 @@ title: "IS-FUNDAMENTOS"
 description: "Centro de Unidades de Aprendizaje - Monitoría DOPO/MYSD · Escuela Colombiana de Ingeniería Julio Garavito"
 baseurl: "/software-foundations-eci" # Nombre del repo
 url: "https://fis-eci.github.io"
+# Diagramas UML y diccionario de notación: una sola fuente, publicada por el repositorio de diapositivas
+diagrams_url: "https://fis-eci.github.io/software-foundations-eci-slides/diagrams/out"
+notation_url: "https://fis-eci.github.io/software-foundations-eci-slides/diagrams/i18n/notation-en.json"
 lang: es
 
 # Tema: Just the Docs con identidad visual ECI (modo claro / oscuro)

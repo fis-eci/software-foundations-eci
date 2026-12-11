@@ -12,6 +12,17 @@ Todos los cambios notables en este repositorio de monitoría serán documentados
 
 ---
 
+## [2.8.0] - 2026-12-11
+### ✨ Añadido
+- **Tutor de progreso** (tutores adaptativos): cada unidad muestra cuánto lleva el estudiante (por ejemplo, 30 %) con una tarjeta al inicio y un botón **Marcar sección como completada** al final de cada sección. En la pregunta de verificación elige **✅ La resolví** o **🔁 Necesito repasar** (que le lista las secciones pendientes); al llegar al 100 % le sugiere la siguiente unidad de su curso. El avance se ve también en las tarjetas de la página de inicio y en el menú lateral, y se guarda en el navegador (sin cuentas ni servidor).
+- **Ejercicio práctico en todas las unidades:** cada pregunta de verificación trae un ejercicio con un ejemplo concreto y su respuesta esperada oculta (*intenta primero*). La Guía VS Code Vainilla estrena su sección de verificación y en Pruebas el antiguo *Reto* pasa a ser la pregunta de verificación. Las respuestas sobre mutantes de la Unidad 4 se comprobaron simulando cada mutante.
+- **Diapositivas de verificación** en Control de Versiones (16), Diseño MYSD (17) y Diseño DOPO (22), con la respuesta velada hasta que el estudiante la revela.
+- **Notación en inglés en diagramas y código** (la prosa sigue en español): los 35 diagramas UML, los bloques de código Java, SQL, Python, C# y TypeScript y los identificadores en el texto usan nombres en inglés por defecto. El botón **Notación: EN** del encabezado muestra la notación original en español. Las diapositivas tienen el mismo botón en el pie (o la tecla `N`). Los comentarios y los textos entre comillas no se traducen.
+- **Proyectos Astah con notación en inglés:** `MYSD-Empresa-Comercializadora-EN.asta` y `DOPO-Batalla-Naval-EN.asta` (incluidas las notas L,P,A de los diagramas de secuencia), junto a las versiones en español.
+
+### 🔧 Modificado
+- **Una sola fuente para los diagramas:** la wiki carga los diagramas y el diccionario de notación desde el sitio de las presentaciones, así que ya no guarda copias en `assets/diagramas/`. Un cambio de diagrama se hace una vez (`diagrams/specs.py` en el repositorio de presentaciones) y `tools/sync.py` actualiza diapositivas, wiki y proyectos `.asta`; las notas que solo Astah puede editar las recrea un agente con el servidor MCP de Astah.
+
 ## [2.7.2] - 2026-12-09
 ### ✨ Añadido
 - **Unidad 6: Historia y Ecosistema Java:** video de la práctica guiada ([Historia y Ecosistema Java: instalación del JDK 21 y tu primer programa](https://youtu.be/mgAt8PrO4i0)) enlazado en la wiki y en la diapositiva 18, con su miniatura.

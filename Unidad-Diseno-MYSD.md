@@ -66,13 +66,13 @@ Las empresas comercializadoras son organizaciones dedicadas a la **compra de pro
 
 ### Conceptos
 
-![Diseño conceptual general]({{ '/assets/diagramas/mysd-conceptos-general.svg' | relative_url }})
+![Diseño conceptual general]({{ site.diagrams_url }}/en/mysd-conceptos-general.svg)
 
 El diseño general solo identifica los **grandes conceptos (GC)** y sus relaciones; los atributos llegan en el diseño extendido.
 
 ### Consultas gerenciales
 
-![Consultas gerenciales]({{ '/assets/diagramas/mysd-consultas-gerenciales.svg' | relative_url }})
+![Consultas gerenciales]({{ site.diagrams_url }}/en/mysd-consultas-gerenciales.svg)
 
 | Ciclo | Historia de usuario |
 | :--- | :--- |
@@ -100,7 +100,7 @@ El diseño general solo identifica los **grandes conceptos (GC)** y sus relacion
 
 ### Diseño conceptual extendido · Conceptos
 
-![Conceptos del ciclo Ventas]({{ '/assets/diagramas/mysd-conceptos-ventas.svg' | relative_url }})
+![Conceptos del ciclo Ventas]({{ site.diagrams_url }}/en/mysd-conceptos-ventas.svg)
 
 * `«I»` identificador, `«U»` único, `/` atributo derivado, `[0..1]` opcional, `[1..*]` multivaluado.
 * `Factura ◆— LineaFactura`: composición, una línea no existe sin su factura.
@@ -109,13 +109,13 @@ El diseño general solo identifica los **grandes conceptos (GC)** y sus relacion
 
 ### Funciones
 
-![Diagrama de funciones]({{ '/assets/diagramas/mysd-funciones.svg' | relative_url }})
+![Diagrama de funciones]({{ site.diagrams_url }}/en/mysd-funciones.svg)
 
 Cada función guarda en su definición las tablas que mantiene; los colores son los de su gran concepto: 🟢 **Bienes**, 🔵 **Clientes**, 🟠 **Facturas**.
 
 ### Consultas operativas
 
-![Consultas operativas]({{ '/assets/diagramas/mysd-consultas-operativas.svg' | relative_url }})
+![Consultas operativas]({{ site.diagrams_url }}/en/mysd-consultas-operativas.svg)
 
 > **COMO** Vendedor **QUIERO** consultar la información completa de un servicio **PARA PODER** definir el monto de un descuento especial.
 > Para el servicio definido (CSERVICIO): costo de mano de obra, costo de productos, costo total, precio de venta y utilidad esperada.
@@ -129,14 +129,14 @@ Cada función guarda en su definición las tablas que mantiene; los colores son 
 
 ### Diseño lógico · Bosquejo
 
-![Bosquejo del diseño lógico]({{ '/assets/diagramas/mysd-bosquejo-logico.svg' | relative_url }})
+![Bosquejo del diseño lógico]({{ site.diagrams_url }}/en/mysd-bosquejo-logico.svg)
 
 {: .important }
 > **Se necesitan 9 tablas:** Clientes, Telefonos, Bienes, Productos, Servicios, Utilizaciones, Reemplazos, Facturas y LineasFactura. Las relaciones *Recomienda*, *EsDueño* y *EsDe* se guardan como claves foráneas; *Utiliza* y *PuedeReemplazar* (muchos a muchos) tienen tabla propia; la herencia usa tres tablas.
 
 ### Diseño lógico · Modelo Mini
 
-![Modelo Mini]({{ '/assets/diagramas/mysd-modelo-mini.svg' | relative_url }})
+![Modelo Mini]({{ site.diagrams_url }}/en/mysd-modelo-mini.svg)
 
 Colores por gran concepto: 🔵 **Clientes** (Clientes, Telefonos) · 🟢 **Bienes** (Bienes, Productos, Servicios, Utilizaciones, Reemplazos) · 🟠 **Facturas** (Facturas, LineasFactura).
 
@@ -144,7 +144,7 @@ Notación: `Tabla (columnas)`; la **PK** va subrayada en rojo, la **UK** subraya
 
 ### Diseño físico · Datos
 
-![Diseño físico de datos]({{ '/assets/diagramas/mysd-datos.svg' | relative_url }})
+![Diseño físico de datos]({{ site.diagrams_url }}/en/mysd-datos.svg)
 
 * Estereotipos de tabla `«TABLE»` y `«ASSOCIATIVE_TABLE»`; de columna `«PK»`, `«FK»`, `«UNIQUE»`, `«NULLABLE»` y `«CHECK»`, con las restricciones `{key = PK, order = n}` y `{key = FK, table = Tabla}`.
 * Los disparadores son operaciones `«TRIGGER»` con su evento `{event = before insert}`; los índices `«Index»` y las vistas `«View»` dependen de sus tablas.
@@ -218,11 +218,11 @@ ALTER TABLE Bienes ADD CONSTRAINT CK_BIENES_PRECIO
 
 ### Diseño físico · Componentes y actores
 
-![Componentes y actores]({{ '/assets/diagramas/mysd-componentes-actores.svg' | relative_url }})
+![Componentes y actores]({{ site.diagrams_url }}/en/mysd-componentes-actores.svg)
 
-![Componentes]({{ '/assets/diagramas/mysd-componentes.svg' | relative_url }})
+![Componentes]({{ site.diagrams_url }}/en/mysd-componentes.svg)
 
-![Seguridad]({{ '/assets/diagramas/mysd-seguridad.svg' | relative_url }})
+![Seguridad]({{ site.diagrams_url }}/en/mysd-seguridad.svg)
 
 * **Componentes `PC_`:** un paquete PL/SQL por gran concepto con operaciones `ad_` (adicionar), `mo_` (modificar), `el_` (eliminar) y `co_` (consultar).
 * **Actores `PA_`:** un paquete por actor que expone solo lo que ese usuario puede hacer; se otorga a su rol con `GRANT EXECUTE ON PA_GERENTE_VENTAS TO GERENTE_VENTAS;`.
@@ -272,7 +272,7 @@ Recorre el diseño completo de la empresa comercializadora con las diapositivas 
 {: .highlight }
 > 🚀 **Diapositivas de la Unidad:** [Presentación Interactiva - Diseño con Astah MYSD](https://fis-eci.github.io/software-foundations-eci-slides/DisenoMYSD-presentation.html#1)
 >
-> 📐 **Proyecto Astah de referencia:** [MYSD-Empresa-Comercializadora.asta]({{ '/assets/astah/MYSD-Empresa-Comercializadora.asta' | relative_url }}) — los 10 diagramas del diseño (conceptos y consultas gerenciales; conceptos, funciones y consultas operativas; bosquejo lógico y Modelo Mini; datos, componentes y seguridad) listos para abrir en Astah y contrastar con tu diseño.
+> 📐 **Proyecto Astah de referencia:** [MYSD-Empresa-Comercializadora-EN.asta]({{ '/assets/astah/MYSD-Empresa-Comercializadora-EN.asta' | relative_url }}) (notación en inglés; [versión en español]({{ '/assets/astah/MYSD-Empresa-Comercializadora.asta' | relative_url }})) — los 10 diagramas del diseño (conceptos y consultas gerenciales; conceptos, funciones y consultas operativas; bosquejo lógico y Modelo Mini; datos, componentes y seguridad) listos para abrir en Astah y contrastar con tu diseño.
 
 ---
 

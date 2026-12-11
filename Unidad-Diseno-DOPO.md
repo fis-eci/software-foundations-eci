@@ -67,13 +67,13 @@ En el juego batalla naval una serie de **flotas** compiten entre sí para tomar 
 
 ### Package Diagram y presentación
 
-![Diagrama de paquetes]({{ '/assets/diagramas/dopo-paquetes.svg' | relative_url }})
+![Diagrama de paquetes]({{ site.diagrams_url }}/en/dopo-paquetes.svg)
 
-![Diagrama de clases de presentación]({{ '/assets/diagramas/dopo-presentacion.svg' | relative_url }})
+![Diagrama de clases de presentación]({{ site.diagrams_url }}/en/dopo-presentacion.svg)
 
 ### Dominio · versión inicial
 
-![Diagrama de clases inicial]({{ '/assets/diagramas/dopo-dominio-v1.svg' | relative_url }})
+![Diagrama de clases inicial]({{ site.diagrams_url }}/en/dopo-dominio-v1.svg)
 
 * Una flecha indica **navegabilidad**: la clase de origen conoce a la de destino.
 * El rol (`aviones`, `ubicacion`, …) es el nombre del atributo privado en la clase de origen; `*` se implementa con `ArrayList`.
@@ -94,7 +94,7 @@ En el juego batalla naval una serie de **flotas** compiten entre sí para tomar 
 
 ### Casos de uso
 
-![Casos de uso]({{ '/assets/diagramas/dopo-casos-uso.svg' | relative_url }})
+![Casos de uso]({{ site.diagrams_url }}/en/dopo-casos-uso.svg)
 
 | Ciclo | Caso de uso · historia de usuario | Método |
 | :--- | :--- | :--- |
@@ -119,7 +119,7 @@ En el juego batalla naval una serie de **flotas** compiten entre sí para tomar 
 
 > LA GRAN FLOTA BLANCA tiene un portaaviones (número 100) que lleva dos aviones en misión de ataque (placas HR100 y JB100), piloteados por Henry Reuterdahl y John Charles Roach. Este portaaviones, cuyo capitán es el almirante Sperry, está al 50% de su capacidad. LA GRAN ARMADA DE CASTILLA tiene un barco (número 900) y un avión (placa PEACE). Pedrarias Dávila y Fernando Villamil son marinos de esta flota; Pedrarias está asignado al barco 900 y Fernando está sin asignación.
 
-![Mapa de memoria]({{ '/assets/diagramas/dopo-memoria.svg' | relative_url }})
+![Mapa de memoria]({{ site.diagrams_url }}/en/dopo-memoria.svg)
 
 {: .warning }
 > **Observa el avión PEACE:** el diagrama exige `piloto 1`, pero nadie lo pilotea, así que el objeto queda con `piloto = null` y **viola la multiplicidad**. Al diseñar, esa inconsistencia debe resolverse en el modelo (por ejemplo, `piloto 0..1` mientras el avión está en tierra) o en los datos.
@@ -130,7 +130,7 @@ En el juego batalla naval una serie de **flotas** compiten entre sí para tomar 
 * Los **tripulantes mínimos** y los **puntajes** de portaaviones, barco y avión: los puntajes cambian durante el juego, los tripulantes no.
 * El **tablero es cuadrado**: longitudes y latitudes en el rango [-100, 100].
 
-![Diagrama de clases versión 1]({{ '/assets/diagramas/dopo-dominio-v2.svg' | relative_url }})
+![Diagrama de clases versión 1]({{ site.diagrams_url }}/en/dopo-dominio-v2.svg)
 
 ```java
 // Flota
@@ -150,15 +150,15 @@ public static void setPuntaje(int puntaje) { PortaAviones.puntaje = puntaje; }
 
 ### Ciclo 2 · Gestión de la flota
 
-![Diagrama de clases versión 2]({{ '/assets/diagramas/dopo-dominio-v3.svg' | relative_url }})
+![Diagrama de clases versión 2]({{ site.diagrams_url }}/en/dopo-dominio-v3.svg)
 
 | Método | Diagrama de secuencia |
 | :--- | :--- |
-| `numeroMaquinas()` | ![numeroMaquinas]({{ '/assets/diagramas/seq-numeroMaquinas.svg' | relative_url }}) |
-| `suficientesMarinos()` | ![suficientesMarinos]({{ '/assets/diagramas/seq-suficientesMarinos.svg' | relative_url }}) |
-| `alias()` | ![alias]({{ '/assets/diagramas/seq-alias.svg' | relative_url }}) |
-| `disponibilidadEnPortaaviones()` | ![disponibilidad]({{ '/assets/diagramas/seq-disponibilidad.svg' | relative_url }}) |
-| `muevase(dLon, dLat)` | ![muevase]({{ '/assets/diagramas/seq-muevase.svg' | relative_url }}) |
+| `numeroMaquinas()` | ![numeroMaquinas]({{ site.diagrams_url }}/en/seq-numeroMaquinas.svg) |
+| `suficientesMarinos()` | ![suficientesMarinos]({{ site.diagrams_url }}/en/seq-suficientesMarinos.svg) |
+| `alias()` | ![alias]({{ site.diagrams_url }}/en/seq-alias.svg) |
+| `disponibilidadEnPortaaviones()` | ![disponibilidad]({{ site.diagrams_url }}/en/seq-disponibilidad.svg) |
+| `muevase(dLon, dLat)` | ![muevase]({{ site.diagrams_url }}/en/seq-muevase.svg) |
 
 {: .note }
 > Cada diagrama de secuencia arranca en `jugador : Jugador`, numera sus mensajes de forma anidada (`1`, `1.1`, `1.1.1`…) y lleva la nota roja **L,P,A** con las excepciones que el método **L**anza, **P**ropaga o **A**tiende. Las constantes de error viven en `BatallaNavalException` (ver el diagrama de clases final).
@@ -245,15 +245,15 @@ public void muevase(int dLon, int dLat) throws BatallaNavalException {    // L F
 
 ### Ciclos 3 y 4 · Ataque en agua y espacio aéreo
 
-![Diagrama de clases final]({{ '/assets/diagramas/dopo-dominio-v4.svg' | relative_url }})
+![Diagrama de clases final]({{ site.diagrams_url }}/en/dopo-dominio-v4.svg)
 
 | Método | Diagrama de secuencia |
 | :--- | :--- |
-| `seranDestruidas(lon, lat)` | ![seranDestruidas]({{ '/assets/diagramas/seq-seranDestruidas.svg' | relative_url }}) |
-| `esta(lon, lat)` (apoyo) | ![esta]({{ '/assets/diagramas/seq-esta.svg' | relative_url }}) |
-| `esBuenAtaque(lon, lat)` | ![esBuenAtaque]({{ '/assets/diagramas/seq-esBuenAtaque.svg' | relative_url }}) |
-| `enAire()` | ![enAire]({{ '/assets/diagramas/seq-enAire.svg' | relative_url }}) |
-| `problemaEnAire()` | ![problemaEnAire]({{ '/assets/diagramas/seq-problemaEnAire.svg' | relative_url }}) |
+| `seranDestruidas(lon, lat)` | ![seranDestruidas]({{ site.diagrams_url }}/en/seq-seranDestruidas.svg) |
+| `esta(lon, lat)` (apoyo) | ![esta]({{ site.diagrams_url }}/en/seq-esta.svg) |
+| `esBuenAtaque(lon, lat)` | ![esBuenAtaque]({{ site.diagrams_url }}/en/seq-esBuenAtaque.svg) |
+| `enAire()` | ![enAire]({{ site.diagrams_url }}/en/seq-enAire.svg) |
+| `problemaEnAire()` | ![problemaEnAire]({{ site.diagrams_url }}/en/seq-problemaEnAire.svg) |
 
 ```java
 // Flota
@@ -329,7 +329,7 @@ Recorre el diseño de Batalla N versión por versión con las diapositivas inter
 {: .highlight }
 > 🚀 **Diapositivas de la Unidad:** [Presentación Interactiva - Diseño con Astah DOPO](https://fis-eci.github.io/software-foundations-eci-slides/DisenoDOPO-presentation.html#1)
 >
-> 📐 **Proyecto Astah de referencia:** [DOPO-Batalla-Naval.asta]({{ '/assets/astah/DOPO-Batalla-Naval.asta' | relative_url }}) — los 18 diagramas del diseño (paquetes, presentación, dominio y sus tres versiones anteriores, casos de uso, mapa de memoria y 10 diagramas de secuencia) listos para abrir en Astah y contrastar con tu diseño.
+> 📐 **Proyecto Astah de referencia:** [DOPO-Batalla-Naval-EN.asta]({{ '/assets/astah/DOPO-Batalla-Naval-EN.asta' | relative_url }}) (notación en inglés; [versión en español]({{ '/assets/astah/DOPO-Batalla-Naval.asta' | relative_url }})) — los 18 diagramas del diseño (paquetes, presentación, dominio y sus tres versiones anteriores, casos de uso, mapa de memoria y 10 diagramas de secuencia) listos para abrir en Astah y contrastar con tu diseño.
 
 ---
 

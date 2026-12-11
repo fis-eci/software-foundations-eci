@@ -1,0 +1,142 @@
+<script>
+  /* Notation of code and diagrams for IS-FUNDAMENTOS.
+     The prose stays in Spanish; identifiers in code and diagrams use English notation by default, with a
+     header button to see the Spanish original. One dictionary drives the slides, the wiki and the .asta
+     projects: diagrams/i18n/notation-en.json in the slides repository, fetched from its site. Diagrams come
+     from the same site in both versions (/diagrams/out/en/x.svg and /diagrams/out/x.svg).
+     Lookup: identifiers (exact token) > words (parts of camelCase, snake_case and UPPER_SNAKE identifiers).
+     Comments, strings and text between double quotes are never translated. */
+  (function () {
+    var KEY = 'eci-notation', DKEY = 'eci-notation-dict', URL = '{{ site.notation_url }}';
+    var LANGS = /\blanguage-(java|sql|plsql|python|csharp|cs|typescript|ts|javascript|js)\b/;
+    var TOK = /[A-Za-zÁÉÍÓÚÜÑáéíóúüñ_][A-Za-z0-9ÁÉÍÓÚÜÑáéíóúüñ_]*/g;
+    var CAMEL = /(?<=[a-záéíóúñ0-9])(?=[A-ZÁÉÍÓÚÑ])/;
+    var root = document.documentElement, items = [], imgs = [], ready = false;
+
+    function mode() { try { return localStorage.getItem(KEY) || 'en'; } catch (e) { return 'en'; } }
+    root.setAttribute('data-notation', mode());
+
+    function isUpper(s) { return s !== s.toLowerCase() && s === s.toUpperCase(); }
+    function cas(src, dst) {
+      if (isUpper(src)) return dst.toUpperCase();
+      if (isUpper(src.charAt(0))) return dst.charAt(0).toUpperCase() + dst.slice(1);
+      return dst;
+    }
+    function translator(D) {
+      var IDS = D.identifiers || {}, WORDS = D.words || {}, has = Object.prototype.hasOwnProperty;
+      function part(p) { return cas(p, has.call(IDS, p) ? IDS[p] : has.call(WORDS, p.toLowerCase()) ? WORDS[p.toLowerCase()] : p); }
+      function token(t) {
+        if (has.call(IDS, t)) return IDS[t];
+        if (t.replace(/^_+|_+$/g, '').indexOf('_') >= 0) {
+          var sp = t.split('_'), so = sp.map(function (p) { return p ? part(p) : p; });
+          return so.join('_') !== t ? so.join('_') : t;
+        }
+        var cp = t.split(CAMEL);
+        if (cp.length > 1) {
+          var co = cp.map(part);
+          if (co.join('') !== cp.join('')) {
+            co[0] = isUpper(t.charAt(0)) ? co[0].charAt(0).toUpperCase() + co[0].slice(1)
+                                         : co[0].charAt(0).toLowerCase() + co[0].slice(1);
+            return co.join('');
+          }
+        }
+        return t;
+      }
+      return function (s) {
+        return s.split(/("[^"\n]*")/).map(function (p) {
+          return p.charAt(0) === '"' ? p : p.replace(TOK, token);
+        }).join('');
+      };
+    }
+    function skip(el) {   /* Rouge marks comments with c* classes and strings with s* classes */
+      for (; el && el.tagName === 'SPAN'; el = el.parentElement) {
+        for (var i = 0; i < el.classList.length; i++) if (/^[cs]/.test(el.classList[i])) return true;
+      }
+      return false;
+    }
+    function collect(tr) {
+      var boxes = [];
+      document.querySelectorAll('.main-content div.highlighter-rouge').forEach(function (d) {
+        if (LANGS.test(d.className)) { var c = d.querySelector('pre code'); if (c) boxes.push(c); }
+      });
+      document.querySelectorAll('.main-content code').forEach(function (c) {
+        if (c.closest('pre')) return;
+        var t = c.textContent.trim();
+        if (/\s/.test(t) && !/[;{}=(]/.test(t)) return;   /* commands and sentences stay as they are */
+        boxes.push(c);
+      });
+      boxes.forEach(function (box) {
+        var w = document.createTreeWalker(box, NodeFilter.SHOW_TEXT, null), n;
+        while ((n = w.nextNode())) {
+          if (skip(n.parentElement)) continue;
+          var en = tr(n.nodeValue);
+          if (en !== n.nodeValue) items.push({ node: n, es: n.nodeValue, en: en });
+        }
+      });
+    }
+    function apply(m) {
+      root.setAttribute('data-notation', m);
+      items.forEach(function (it) { it.node.nodeValue = m === 'es' ? it.es : it.en; });
+      imgs.forEach(function (it) { if (it.img.getAttribute('src') !== it[m]) it.img.setAttribute('src', it[m]); });
+      document.querySelectorAll('.eci-nt-toggle').forEach(function (b) {
+        b.hidden = !(items.length || imgs.length);
+        b.textContent = m === 'es' ? 'Notación: ES' : 'Notación: EN';
+        b.title = m === 'es' ? 'Ver código y diagramas con notación en inglés'
+                             : 'Ver código y diagramas con la notación original en español';
+      });
+    }
+    function start(D) {
+      if (ready || !D) return;
+      ready = true;
+      collect(translator(D));
+      apply(mode());
+    }
+    function cached() {
+      try { var c = JSON.parse(localStorage.getItem(DKEY)); return c && c.d ? c : null; } catch (e) { return null; }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('.main-content img[src*="/diagrams/out/"]').forEach(function (img) {
+        var en = img.getAttribute('src'), es = en.replace('/diagrams/out/en/', '/diagrams/out/');
+        imgs.push({ img: img, en: en, es: es });
+      });
+      ['.main-header', '.site-header'].forEach(function (sel) {
+        var host = document.querySelector(sel); if (!host) return;
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'eci-nt-toggle'; b.hidden = true;
+        b.addEventListener('click', function () {
+          var next = mode() === 'es' ? 'en' : 'es';
+          try { localStorage.setItem(KEY, next); } catch (e) {}
+          apply(next);
+        });
+        var t = host.querySelector('.eci-theme-toggle') || host.querySelector('.aux-nav');
+        if (t) host.insertBefore(b, t); else host.appendChild(b);
+      });
+      apply(mode());                       /* diagrams switch at once, code when the dictionary is here */
+      var c = cached();
+      if (c) start(c.d);
+      if (!c || Date.now() - (c.t || 0) > 864e5) {
+        fetch(URL, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+          if (!d) return;
+          try { localStorage.setItem(DKEY, JSON.stringify({ t: Date.now(), d: d })); } catch (e) {}
+          start(d);
+        }).catch(function () {});
+      }
+    });
+  })();
+</script>
+<style>
+  .eci-nt-toggle {
+    align-self: center; flex: none; margin: 0 2px 0 8px; padding: 0 12px; height: 32px;
+    border-radius: 999px; border: 1px solid var(--eci-nt-border, rgba(127, 127, 127, .35));
+    background: transparent; color: inherit; cursor: pointer;
+    font: 600 12px/1 "JetBrains Mono", ui-monospace, monospace; letter-spacing: .02em; white-space: nowrap;
+  }
+  .eci-nt-toggle:hover { border-color: #e63323; }
+  .eci-nt-toggle:focus-visible { outline: 2px solid #e63323; outline-offset: 2px; }
+  .site-header .eci-nt-toggle { margin-left: auto; }
+  .site-header .eci-nt-toggle + .eci-theme-toggle { margin-left: 8px; }
+  @media (min-width: 50rem) { .site-header .eci-nt-toggle { display: none; } }
+  @media (max-width: 49.99rem) { .main-header .eci-nt-toggle { display: none; } }
+  @media print { .eci-nt-toggle { display: none !important; } }
+</style>

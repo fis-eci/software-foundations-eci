@@ -158,7 +158,7 @@ Una subclase **"es un"** tipo de su superclase: hereda sus atributos y métodos 
 
 Un mismo mensaje produce **comportamientos distintos** según el objeto que lo recibe. La variable se declara con el tipo general y la JVM decide **en tiempo de ejecución** qué método ejecutar (**ligadura dinámica**).
 
-![Abstracción, herencia y polimorfismo]({{ '/assets/diagramas/poo-figuras.svg' | relative_url }})
+![Abstracción, herencia y polimorfismo]({{ site.diagrams_url }}/en/poo-figuras.svg)
 
 ```java
 public abstract class Figura {
@@ -219,7 +219,7 @@ for (Figura f : figuras) {
 
 ## 🔗 S3: Relaciones entre Clases
 
-![Relaciones entre clases]({{ '/assets/diagramas/poo-relaciones.svg' | relative_url }})
+![Relaciones entre clases]({{ site.diagrams_url }}/en/poo-relaciones.svg)
 
 | Relación | Significado | Notación UML | En Java |
 | :--- | :--- | :--- | :--- |
@@ -322,7 +322,7 @@ Cinco principios reunidos por **Robert C. Martin** (el acrónimo lo propuso Mich
 | **I** — Segregación de interfaces (*ISP*) | Muchas interfaces **pequeñas y específicas** son mejores que una general. | `Imprimible` y `Escaneable` en lugar de una `Multifuncional` que obliga a implementar todo. |
 | **D** — Inversión de dependencias (*DIP*) | Los módulos de alto nivel **no dependen de los de bajo nivel**: ambos dependen de **abstracciones**. | El servicio recibe un `RepositorioMatriculas` (interfaz), no un `RepositorioPostgres`. |
 
-![Inversión de dependencias]({{ '/assets/diagramas/poo-dip.svg' | relative_url }})
+![Inversión de dependencias]({{ site.diagrams_url }}/en/poo-dip.svg)
 
 ```java
 public interface RepositorioMatriculas {
@@ -364,7 +364,7 @@ Un **patrón de diseño** es una **solución probada a un problema recurrente** 
 **Problema:** hay varias formas (algoritmos) de hacer lo mismo y se quiere **elegir o cambiar** cuál usar sin llenar el código de `if`/`switch`.
 **Solución:** cada algoritmo es una clase que implementa una interfaz común; el contexto **delega** en ella.
 
-![Patrón Strategy]({{ '/assets/diagramas/poo-strategy.svg' | relative_url }})
+![Patrón Strategy]({{ site.diagrams_url }}/en/poo-strategy.svg)
 
 ```java
 public interface Notificacion {
@@ -407,7 +407,7 @@ public class Notificador {
 **Problema:** cuando un objeto cambia, **varios objetos** deben enterarse, pero el objeto que cambia no debe conocer sus clases concretas.
 **Solución:** los interesados se **suscriben**; al cambiar, el sujeto **notifica** a todos a través de una interfaz. Es la base de los *listeners* de las interfaces gráficas (`ActionListener` en Swing).
 
-![Patrón Observer]({{ '/assets/diagramas/poo-observer.svg' | relative_url }})
+![Patrón Observer]({{ site.diagrams_url }}/en/poo-observer.svg)
 
 ```java
 public interface Suscriptor {
@@ -480,7 +480,7 @@ class ConSignos implements Texto {
 
 Los mismos principios escalan a la arquitectura. En el **diseño por capas**, cada capa solo usa a la de abajo y el dominio no conoce la interfaz gráfica, igual que los paquetes `presentation` y `domain` de la [Unidad 5](../Unidad-Diseno-DOPO/). El patrón **MVC** (Modelo–Vista–Controlador, creado en Smalltalk) aplica la misma separación: el **modelo** es el dominio, la **vista** muestra y el **controlador** traduce las acciones del usuario.
 
-![Arquitectura por capas]({{ '/assets/diagramas/poo-capas.svg' | relative_url }})
+![Arquitectura por capas]({{ site.diagrams_url }}/en/poo-capas.svg)
 
 ---
 
